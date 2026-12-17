@@ -34,7 +34,7 @@ export default function ResultsPage() {
       const stored = JSON.parse(localStorage.getItem('projects') ?? 'null');
       const storedInput = JSON.parse(localStorage.getItem('businessInput') ?? 'null');
       // Older saved results (before the case library) lack these fields.
-      if (!stored?.projects?.length || !storedInput || !stored.projects[0].sellingKit) {
+      if (!stored?.projects?.length || !storedInput || !stored.projects[0].sellingKit?.objections) {
         router.push('/');
         return;
       }

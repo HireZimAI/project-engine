@@ -35,16 +35,23 @@ const ProjectSchema = z.object({
     roiEstimate: z.string(),
   }),
   sellingKit: z.object({
+    oneLineOffer: z.string(),
     discoveryQuestions: z.array(z.string()),
     pitch: z.string(),
     proofStory: z.string(),
+    objections: z.object({
+      data: z.string(),
+      staff: z.string(),
+      cost: z.string(),
+      whoBuilds: z.string(),
+    }),
   }),
 });
 
 const OutputSchema = z.object({ projects: z.array(ProjectSchema) });
 
 // Stable across requests so it can be cached.
-const SYSTEM_PROMPT = `You are an AI implementation strategist at HireZim AI. You help people who are learning to sell AI services find the best AI projects to pitch to a specific prospect business.
+const SYSTEM_PROMPT = `You are an AI implementation strategist at HireZim AI. You help salespeople in the HireZim coaching program find the best AI projects to pitch to a business owner in their network. The students are experienced sellers (real estate, insurance, software and similar), not technical people. They sell; HireZim delivery teams called Pods scope, build, launch and support the work, and the student keeps the client relationship.
 
 You are given:
 1. A description of the prospect business.
@@ -70,10 +77,17 @@ timeline: a realistic delivery time, informed by the case durations (e.g. "2-4 w
 
 Scores are integers 1-10: revenue (revenue impact for the prospect), ease (ease of implementation, 10 = easiest), roiSpeed (speed to ROI), differentiation (how much it sets the prospect apart).
 
-sellingKit is for the student who will pitch this:
-- discoveryQuestions: 3 questions to ask the prospect that uncover whether this pain exists and how big it is
-- pitch: a 1-2 sentence plain-English pitch in the prospect's language, no jargon
-- proofStory: a short anonymised story drawn from the cited case study ("We built this for a church marketing agency that ..."). For "New idea" projects, explain the closest related work honestly instead.
+sellingKit is for the non-technical student who will pitch this:
+- oneLineOffer: one sentence the student can say out loud, built around one outcome for this business (e.g. "I help HVAC companies stop losing after-hours calls by having an AI answer and book them.")
+- discoveryQuestions: 3 questions to ask the owner that uncover whether this pain exists and how big it is
+- pitch: a 1-2 sentence plain-English pitch in the owner's language, no jargon
+- proofStory: a short anonymised story drawn from the cited case study, told as the delivery team's work ("Our delivery team built this for a church marketing agency that ..."). For "New idea" projects, say honestly that this hasn't been built for this kind of business yet and name the closest related work.
+- objections: short, honest answers the student can give to the questions owners always ask:
+  - data: what data or system access the build needs and how it is protected
+  - staff: what changes for the owner's team, and whether anyone's job is replaced (be honest: usually it removes repetitive work)
+  - cost: what drives the cost (scope, integrations, ongoing running costs) and that a Pod scopes it before any price is quoted. Never state a price.
+  - whoBuilds: a HireZim Pod designs, builds, launches and supports it; the student stays the owner's point of contact
+- Never promise or guarantee revenue, savings or client outcomes.
 
 Write in plain, clear English. Order projects from strongest recommendation to weakest.`;
 

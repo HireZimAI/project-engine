@@ -47,6 +47,13 @@ const PHASES = [
   { key: 'execute', label: 'Execute', icon: '⚡' },
 ] as const;
 
+const OBJECTIONS = [
+  { key: 'data', question: '"What happens to our data?"' },
+  { key: 'staff', question: '"What does this mean for my staff?"' },
+  { key: 'cost', question: '"What will it cost?"' },
+  { key: 'whoBuilds', question: '"Who actually builds and supports it?"' },
+] as const;
+
 interface ProjectCardProps {
   project: Project;
   cases: CaseStudy[];
@@ -152,6 +159,10 @@ export function ProjectCard({ project, cases, isExpanded, onToggle }: ProjectCar
             <div className="rounded-lg border border-primary-100 bg-primary-50 p-4 space-y-3">
               <h4 className="text-sm font-semibold text-gray-900">🎯 Selling kit</h4>
               <div>
+                <span className="text-xs font-semibold uppercase text-gray-500">One-line offer</span>
+                <p className="text-sm font-medium text-gray-900 mt-1">&ldquo;{project.sellingKit.oneLineOffer}&rdquo;</p>
+              </div>
+              <div>
                 <span className="text-xs font-semibold uppercase text-gray-500">Pitch</span>
                 <p className="text-sm text-gray-800 mt-1">{project.sellingKit.pitch}</p>
               </div>
@@ -166,6 +177,17 @@ export function ProjectCard({ project, cases, isExpanded, onToggle }: ProjectCar
               <div>
                 <span className="text-xs font-semibold uppercase text-gray-500">Proof story</span>
                 <p className="text-sm text-gray-800 mt-1">{project.sellingKit.proofStory}</p>
+              </div>
+              <div>
+                <span className="text-xs font-semibold uppercase text-gray-500">When the owner asks...</span>
+                <dl className="mt-1 space-y-2">
+                  {OBJECTIONS.map(o => (
+                    <div key={o.key}>
+                      <dt className="text-sm font-medium text-gray-900">{o.question}</dt>
+                      <dd className="text-sm text-gray-800">{project.sellingKit.objections[o.key]}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
 

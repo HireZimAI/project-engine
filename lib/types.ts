@@ -78,9 +78,11 @@ export interface Project {
     roiEstimate: string;
   };
   sellingKit: {
+    oneLineOffer: string;
     discoveryQuestions: string[];
     pitch: string;
     proofStory: string;
+    objections: { data: string; staff: string; cost: string; whoBuilds: string };
   };
 }
 

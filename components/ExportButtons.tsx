@@ -36,9 +36,12 @@ function generateTextExport(projects: Project[], input: BusinessInput): string {
     text += `Tools: ${p.implementation.tools.join(', ')}\n`;
     text += `3DX plan:\n${phaseLines(p).map(l => `  - ${l}`).join('\n')}\n`;
     text += `ROI estimate: ${p.implementation.roiEstimate}\n`;
+    text += `One-line offer: ${p.sellingKit.oneLineOffer}\n`;
     text += `Pitch: ${p.sellingKit.pitch}\n`;
     text += `Discovery questions:\n${p.sellingKit.discoveryQuestions.map(q => `  - ${q}`).join('\n')}\n`;
-    text += `Proof: ${p.sellingKit.proofStory}\n\n`;
+    text += `Proof: ${p.sellingKit.proofStory}\n`;
+    const o = p.sellingKit.objections;
+    text += `If they ask about data: ${o.data}\nStaff: ${o.staff}\nCost: ${o.cost}\nWho builds it: ${o.whoBuilds}\n\n`;
   });
 
   text += `---\nBuilt by HireZim AI • AI Project Engine\n`;
@@ -433,10 +436,19 @@ function generatePDFHTML(projects: Project[], input: BusinessInput): string {
         <span class="roi-label">ROI Estimate:</span> ${esc(project.implementation.roiEstimate)}
       </div>
       <div class="project-section">
+        <div class="project-section-title">One-line offer</div>
+        <div class="project-description">${esc(project.sellingKit.oneLineOffer)}</div>
         <div class="project-section-title">Pitch</div>
         <div class="project-description">${esc(project.sellingKit.pitch)}</div>
         <div class="project-section-title">Discovery Questions</div>
         <ul class="steps-list">${project.sellingKit.discoveryQuestions.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+        <div class="project-section-title">Answers to common questions</div>
+        <ul class="steps-list">
+          <li><strong>Data:</strong> ${esc(project.sellingKit.objections.data)}</li>
+          <li><strong>Staff:</strong> ${esc(project.sellingKit.objections.staff)}</li>
+          <li><strong>Cost:</strong> ${esc(project.sellingKit.objections.cost)}</li>
+          <li><strong>Who builds it:</strong> ${esc(project.sellingKit.objections.whoBuilds)}</li>
+        </ul>
       </div>
     </div>
     `).join('')}
