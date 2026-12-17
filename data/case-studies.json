@@ -1,0 +1,2482 @@
+[
+  {
+    "id": "CS-01",
+    "title": "Automated SEO Blog Generation & WordPress Publishing Pipeline",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency serving construction contractors",
+    "businessDescription": "An agency that runs marketing and content for construction businesses.",
+    "bucket": "Marketing",
+    "problem": "Producing regular, SEO-focused blog content for each client was slow and manual, from keyword strategy through writing, images, approval and publishing. Social promotion of each new post was a separate manual job on top of that.",
+    "solution": "An end-to-end content pipeline built as three n8n workflows: AI-driven SEO content strategy, full article generation with branded images, and scheduled publishing to WordPress after a client approval step. New posts are also pushed out as scheduled social media posts automatically.",
+    "howItWorks": [
+      "AI builds an SEO content plan for the client from topics and keywords",
+      "Full articles and matching branded images are generated for each planned topic",
+      "Drafts are tracked in Airtable / Google Sheets and sent to the client for approval",
+      "Approved posts are scheduled and published to WordPress",
+      "Published posts are automatically queued as social media posts"
+    ],
+    "tools": [
+      "n8n",
+      "Airtable",
+      "Google Sheets",
+      "WordPress",
+      "BionicWP"
+    ],
+    "phases": {
+      "diagnose": "Mapped the existing manual blog process from topic research to publishing.",
+      "design": "Designed three linked workflows covering strategy, generation with approval, and publishing.",
+      "deploy": "Built all three workflows in n8n and connected them to WordPress and the tracking sheet.",
+      "execute": "Ran the pipeline on live content, reviewed generated images and turned on social scheduling."
+    },
+    "outcomes": [
+      "All three content workflows (strategy, generation, publishing) fully built and running",
+      "Social media posts for new WordPress articles are scheduled automatically"
+    ],
+    "durationWeeks": 12,
+    "complexity": "High",
+    "lessons": [
+      "Automatically placing client logos on AI-generated images is harder than generating the text; scope image branding as its own step",
+      "Build in a client approval gate before anything publishes to a live site"
+    ]
+  },
+  {
+    "id": "CS-02",
+    "title": "AI Voice Agent Widget for Landing Pages",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing company running landing pages for several brands",
+    "businessDescription": "A company that drives paid traffic to brand landing pages and wants more of those visitors to engage and convert.",
+    "bucket": "Marketing",
+    "problem": "Landing-page visitors had no instant way to ask questions, so engagement and conversions were lower than they could be.",
+    "solution": "An AI voice agent, shown as an 'orb' on the landing page, answers visitors' questions from a knowledge base and can book appointments. New contacts trigger a CRM notification workflow, and the agent was built on one brand first, then copied to another.",
+    "howItWorks": [
+      "A voice-agent orb is embedded on the WordPress landing page",
+      "The visitor speaks to the agent, which answers from a curated knowledge base",
+      "The agent can book an appointment into a chosen calendar",
+      "A new contact is created and the team is notified through a GoHighLevel workflow",
+      "Prompts and the knowledge base are refined from team testing feedback"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "WordPress"
+    ],
+    "phases": {
+      "diagnose": "Found where the agent was failing to respond and why answers were inconsistent.",
+      "design": "Defined the agent's prompts, knowledge base, booking calendar and alert recipients.",
+      "deploy": "Embedded the orb, built the notification workflow and tuned response time.",
+      "execute": "Refined the agent from team testing, then prepared to copy it to a second brand."
+    },
+    "outcomes": [
+      "Agent responses became more accurate and less verbatim after tuning",
+      "Response time adjusted and knowledge base refreshed"
+    ],
+    "durationWeeks": 1,
+    "complexity": "Low",
+    "lessons": [
+      "Agents that quote the knowledge base word for word sound robotic; tune prompts so they summarise",
+      "When the agent is hosted on one platform and embedded on another, check website security plugins for interference",
+      "Lock in one brand's agent before duplicating it for others"
+    ]
+  },
+  {
+    "id": "CS-03",
+    "title": "AI Chat Receptionist for Inbound Lead Qualification",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving home-service contractors",
+    "businessDescription": "An agency that provides SEO and digital marketing for home-service contractors.",
+    "bucket": "Sales",
+    "problem": "Inbound chat leads needed a fast reply and a decision on whether they were a good fit. Doing this by hand meant slow responses and time spent on leads that would never buy.",
+    "solution": "A conversational AI receptionist deployed in CloseBot and GoHighLevel that responds to inbound chat leads, qualifies good-fit prospects and politely disqualifies poor fits.",
+    "howItWorks": [
+      "A new inbound chat lead arrives in the CRM",
+      "The AI receptionist replies immediately and asks qualifying questions",
+      "Good-fit leads are moved forward to booking or the sales team",
+      "Poor-fit leads are politely disqualified",
+      "Tags in the CRM control which bot persona handles each conversation"
+    ],
+    "tools": [
+      "CloseBot",
+      "GoHighLevel"
+    ],
+    "phases": {
+      "diagnose": "Reviewed inbound chat volume, response times and what makes a lead a good fit.",
+      "design": "Designed the bot persona, qualification questions and disqualification rules.",
+      "deploy": "Built the bot in CloseBot and connected it to GoHighLevel workflows and tags.",
+      "execute": "Tested live, then cleaned up tagging across personas so each bot fired correctly."
+    },
+    "outcomes": [
+      "Tag conflicts between bot personas resolved so the AI receptionist works reliably"
+    ],
+    "durationWeeks": 6,
+    "complexity": "Medium",
+    "lessons": [
+      "When several AI personas run in one CRM, shared or overlapping tags can make the wrong bot respond; give each persona its own tags and audit them before launch"
+    ]
+  },
+  {
+    "id": "CS-04",
+    "title": "Campaign Brief to Ad Creative Automation with a Single Client Review Link",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency running lead-generation ad campaigns for local businesses",
+    "businessDescription": "An agency whose account managers turn client briefs into ad creatives and CRM funnels for each campaign.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Account managers filled in a campaign ticket and then rebuilt the same details twice: once by hand in design templates, then again in the CRM funnel. Clients reviewed work through shared folders they found hard to use, so feedback was missed and campaigns stalled.",
+    "solution": "A three-part system: a campaign ticket form that writes brief details straight into the client's GoHighLevel sub-account as custom values, a pipeline that generates ad creatives from offer-specific templates and client photos with AI-written copy, and a single 'magic link' where the client views, comments on and approves creatives through every revision round.",
+    "howItWorks": [
+      "The account manager completes a campaign ticket form",
+      "The headline, offer, ages, call to action, colours and logo are written to the client's GoHighLevel sub-account as custom values",
+      "Claude writes ad copy using configurable copy rules (framework, tone, words to use or avoid, examples)",
+      "A template API renders 1 to 4 versions of the creatives from the correct offer template and client photos",
+      "The client reviews, comments and approves on one link, used for every revision",
+      "Approved creatives are saved to Google Drive and posted to the ClickUp task automatically"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Claude",
+      "Orshot",
+      "Canva",
+      "Google Drive",
+      "ClickUp",
+      "Railway",
+      "Cloudflare",
+      "Stripe",
+      "Meta"
+    ],
+    "phases": {
+      "diagnose": "Mapped the manual brief-to-launch process and where clients got stuck in review.",
+      "design": "Designed the ticket form, CRM custom-value mapping, creative pipeline and review link.",
+      "deploy": "Built the dashboard, template manager, copy settings, version selector and client review portal.",
+      "execute": "Tested template rendering, tried alternative template tools to fix formatting, and handed over."
+    },
+    "outcomes": [
+      "Full system built: brief form, CRM auto-fill, creative generation and single-link client review",
+      "Copy rules and templates can be changed from the dashboard without code changes"
+    ],
+    "durationWeeks": 9,
+    "complexity": "High",
+    "lessons": [
+      "Check API access to the design tool before committing: template auto-fill via API may only be available on an enterprise plan",
+      "Keep template layer names identical across template sets so the pipeline works with any of them",
+      "Have backup template-rendering tools ready if formatting fails",
+      "One persistent review link works better for clients than shared folders"
+    ]
+  },
+  {
+    "id": "CS-05",
+    "title": "AI Advisor App: Cloud Deployment, Image Upload & Redesign",
+    "industry": "Software & SaaS",
+    "businessType": "Marketing company that sells an AI advisor subscription app to contractors in a specialist trade",
+    "businessDescription": "A marketing company that runs its own AI advisor web app, sold by subscription to contractors in a trade niche.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "The client's AI advisor app was running from a local setup, which made it fragile to host and hard to update without code conflicts. Customers also could not share images with the advisor, and the interface did not look premium enough to support sales.",
+    "solution": "The app was moved to cloud hosting with managed DNS and full integration testing, and all existing user, subscription and conversation data was migrated. A customer image upload feature was added using object storage, with optional AI vision analysis, and the interface was redesigned to a cleaner, more conversion-focused look. A Git-based release process now sends changes through a staging branch and approval before they auto-deploy.",
+    "howItWorks": [
+      "Move the Node.js app to Railway and test every integration in the cloud",
+      "Add image upload, storing files in Cloudflare R2 and optionally analysing them with AI vision",
+      "Redesign the interface for a premium, conversion-focused feel",
+      "Merge the client's latest local changes and knowledge-base files into the repository",
+      "Migrate users, subscriptions, conversations and billing settings to the live instance",
+      "Switch the domain over via Cloudflare DNS at a low-traffic time",
+      "Run future changes through staging branch, merge request, approval and auto-deploy"
+    ],
+    "tools": [
+      "Railway",
+      "Cloudflare DNS",
+      "Cloudflare R2",
+      "Node.js",
+      "Claude",
+      "Stripe",
+      "GitHub"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the existing app, hosting setup and the risk of code conflicts between local and hosted versions.",
+      "design": "Planned the cloud setup, image storage, AI vision option and new interface design.",
+      "deploy": "Deployed to the cloud, added image upload, applied the redesign and migrated all live data.",
+      "execute": "Cut the domain over to the new host, monitored the live app and documented a change-management process."
+    },
+    "outcomes": [
+      "App live on cloud hosting with its own domain pointing to the new instance",
+      "All existing users, subscriptions, conversations and billing settings migrated successfully",
+      "Image upload feature live for customers",
+      "Stable in production with no critical issues reported after launch",
+      "New Git-based staging and approval workflow agreed to stop code conflicts"
+    ],
+    "durationWeeks": 5,
+    "complexity": "High",
+    "lessons": [
+      "Pull in the client's latest local changes right before cutover so no fixes are lost",
+      "Switch DNS at a low-traffic time for the end users",
+      "Agree a staging-branch and approval workflow before handover so client edits and your edits do not collide"
+    ]
+  },
+  {
+    "id": "CS-06",
+    "title": "New Patient Call Recording Transcription",
+    "industry": "Healthcare & Medical",
+    "businessType": "Healthcare practice handling new-patient phone enquiries",
+    "businessDescription": "A medical practice that takes calls from prospective new patients.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "New-patient calls were recorded but the content was not captured in usable text, so staff could not easily review what was said. An existing, partly built CRM workflow meant to handle this was misfiring.",
+    "solution": "Audited the partly built GoHighLevel workflow to find why it was failing, then built middleware in Make.com that pulls each call recording and transcribes it with OpenAI Whisper so the text is available for review.",
+    "howItWorks": [
+      "A new-patient call is recorded in GoHighLevel",
+      "A workflow trigger sends the recording to Make.com",
+      "Make.com downloads the audio file",
+      "OpenAI Whisper transcribes the call",
+      "The transcript is saved back for staff to review"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Make.com",
+      "OpenAI Whisper"
+    ],
+    "phases": {
+      "diagnose": "Audited the existing, partly built workflow to find where and why it misfired.",
+      "design": "Designed a middleware flow to move recordings out for transcription and back.",
+      "deploy": "Built the Make.com scenario and connected it to the CRM and Whisper.",
+      "execute": "Ran QA testing on real call recordings."
+    },
+    "outcomes": [
+      "Patient call audio is pulled automatically into the automation and transcribed"
+    ],
+    "durationWeeks": 9,
+    "complexity": "Medium",
+    "lessons": [
+      "When a client already has a half-built workflow, audit it first; fixing the trigger can be faster than rebuilding",
+      "Expect small follow-on requests once the client sees transcripts; agree what counts as in scope"
+    ]
+  },
+  {
+    "id": "CS-07",
+    "title": "Warm Prospect List Builder Using Ad-Library Signals",
+    "industry": "Church & Faith-Based",
+    "businessType": "Marketing agency serving churches",
+    "businessDescription": "An agency that provides digital marketing and advertising services to churches across the US.",
+    "bucket": "Sales",
+    "problem": "Cold outreach to churches was inefficient. The agency wanted only churches in a large church network that were already spending on digital ads and had never been clients.",
+    "solution": "A four-stage pipeline scrapes a public church network directory and checks each church against the Meta Ad Library for active Facebook or Instagram ads. It then removes current and past clients using the agency's Airtable records and imports the net-new, qualified leads into GoHighLevel for outreach.",
+    "howItWorks": [
+      "Scrape the church network's public directory",
+      "Check each church in the Meta Ad Library for active ads",
+      "Cross-reference against current and past clients in Airtable",
+      "Import net-new qualified leads into GoHighLevel",
+      "Run them through an outreach sequence"
+    ],
+    "tools": [
+      "Meta Ad Library",
+      "Airtable",
+      "GoHighLevel",
+      "Web scraping"
+    ],
+    "phases": {
+      "diagnose": "Defined what makes a warm prospect: in the network, running ads and not a past client.",
+      "design": "Designed the scrape, ad-check, client-filter and CRM-import stages.",
+      "deploy": "Built the pipeline and produced the filtered lead list.",
+      "execute": "Delivered the lead list with a walkthrough video and prepared the CRM outreach sequence."
+    },
+    "outcomes": [
+      "Filtered list of warm church prospects delivered"
+    ],
+    "durationWeeks": 3,
+    "complexity": "Low",
+    "lessons": [
+      "Prospects already running ads are much warmer than cold outreach because they have already decided to invest in advertising",
+      "Always filter out existing and past clients before outreach",
+      "The outreach sequence can't be built until the client supplies the messaging; ask for it at kickoff",
+      "Meta API tokens can be hard to obtain; plan an alternative early"
+    ]
+  },
+  {
+    "id": "CS-08",
+    "title": "Facebook Lead-Magnet Ads with Comment-to-DM AI Follow-Up",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency serving construction contractors",
+    "businessDescription": "An agency that runs lead generation and advertising for construction businesses.",
+    "bucket": "Marketing",
+    "problem": "Facebook ads and posts produced comments and messages from interested people, but following up with each one by hand was slow and inconsistent. Leads went cold before anyone replied.",
+    "solution": "A fully automated Facebook lead generation system built only with GoHighLevel's native workflow engine and Conversation AI. It supports two entry points: someone comments on an ad or post and gets a DM, or someone messages the page directly, and in both cases the AI delivers the lead magnet and continues the conversation.",
+    "howItWorks": [
+      "A Facebook ad or post offers a free lead magnet (the 'bait')",
+      "Comment-to-DM path: a comment with the trigger word starts an automatic private message",
+      "DM-to-DM path: a direct message to the page starts the same flow",
+      "GoHighLevel Conversation AI delivers the resource and asks qualifying questions",
+      "The contact is created in the CRM and moved into follow-up"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "GoHighLevel Conversation AI",
+      "Facebook Ads",
+      "Facebook Messenger"
+    ],
+    "phases": {
+      "diagnose": "Reviewed how social leads were being captured and how quickly they were followed up.",
+      "design": "Designed the two entry paths and the AI conversation flow inside GoHighLevel.",
+      "deploy": "Built the native GoHighLevel workflows and Conversation AI and tested them in test sub-accounts.",
+      "execute": "Launched the flows and monitored conversations from live ads."
+    },
+    "outcomes": [],
+    "durationWeeks": 6,
+    "complexity": "Medium",
+    "lessons": [
+      "Ask for test sub-accounts early so flows can be tested without touching live client accounts",
+      "Keeping the build 100% native to the CRM avoids extra subscriptions and third-party failure points"
+    ]
+  },
+  {
+    "id": "CS-09",
+    "title": "Two-Way Field Service Software to CRM Sync",
+    "industry": "Home Services & Trades",
+    "businessType": "White-label CRM platform built for carpet cleaning businesses",
+    "businessDescription": "A company that provides a white-labelled GoHighLevel platform to carpet cleaning businesses.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Jobs were booked, updated and completed in field service software, but the CRM never heard about it. As a result, review requests went out before jobs were done, re-booking sequences missed cancellations and pipeline stages went stale.",
+    "solution": "An n8n integration layer sits between the field service platforms and the CRM. It turns job events into contact updates, tags and pipeline stage changes inside each client's sub-account, creating one source of truth across the stack.",
+    "howItWorks": [
+      "Housecall Pro or ServiceMonster sends a job event (booked, updated, cancelled, completed)",
+      "n8n receives the event and identifies the right client sub-account",
+      "Match or create the contact in GoHighLevel",
+      "Apply the right tags and move the contact to the correct pipeline stage",
+      "CRM automations such as review requests and re-booking fire at the right time"
+    ],
+    "tools": [
+      "n8n",
+      "GoHighLevel",
+      "Housecall Pro",
+      "ServiceMonster"
+    ],
+    "phases": {
+      "diagnose": "Mapped which job events from each field service platform the CRM automations depended on.",
+      "design": "Designed the event-to-tag and event-to-pipeline-stage mappings for each platform.",
+      "deploy": "Built the n8n sync workflows for both field service platforms.",
+      "execute": "Documented the system and handed it over."
+    },
+    "outcomes": [],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "Without job-status sync, CRM automations fire blind; map every job event to a CRM action before building"
+    ]
+  },
+  {
+    "id": "CS-10",
+    "title": "Automated SEO & PPC Audit Platform",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency serving dental practices",
+    "businessDescription": "An agency that manages SEO and paid advertising for dental practices across the country.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "The agency audited the performance of dozens of client accounts by hand across several ad and search platforms. This was time-consuming, inconsistent between team members and hard to scale as the client base grew.",
+    "solution": "An automated audit platform that connects to Google Ads, Meta Ads and Google Search Console, pulls each client's campaign and website data, runs it through a scoring engine and shows results in one dashboard with pass/warn/fail signals and prioritised action items.",
+    "howItWorks": [
+      "Connect each client's Google Ads, Meta Ads and Google Search Console accounts",
+      "Pull campaign and website performance data per client automatically",
+      "Score the data against audit rules",
+      "Flag each check as pass, warn or fail",
+      "Show all clients in a central dashboard with prioritised actions"
+    ],
+    "tools": [
+      "Google Ads",
+      "Meta Ads",
+      "Google Search Console"
+    ],
+    "phases": {
+      "diagnose": "Documented the manual audit checklist and the data each check needs.",
+      "design": "Designed the data connections, scoring rules and dashboard layout.",
+      "deploy": "Built the integrations, scoring engine and dashboard.",
+      "execute": "Ran audits across client accounts and tuned the scoring."
+    },
+    "outcomes": [
+      "One central view of every client account's SEO and PPC performance, replacing manual platform-by-platform checks"
+    ],
+    "durationWeeks": 4,
+    "complexity": "High",
+    "lessons": []
+  },
+  {
+    "id": "CS-11",
+    "title": "AI Voice Receptionist for Inbound Calls",
+    "industry": "Church & Faith-Based",
+    "businessType": "Marketing and website agency serving churches",
+    "businessDescription": "Provides websites and marketing services to churches and receives inbound calls from prospects and existing clients.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "Inbound calls to the agency were either going unanswered or taking up staff time, and caller details were not reliably captured.",
+    "solution": "An AI voice agent built natively in the CRM answers the company number, works out why the person is calling and takes the right action: answering common questions, capturing details, booking a call or transferring to a person. Every call lands in the CRM as a contact with a transcript, summary, tags and a follow-up workflow.",
+    "howItWorks": [
+      "Caller rings the company number and the AI greets them",
+      "Agent detects the caller's intent",
+      "FAQs are answered from a knowledge base",
+      "Prospects are qualified and booked onto a calendar",
+      "Existing clients or complex issues are transferred to a person during business hours",
+      "After hours, the agent takes a message, creates the contact and notifies the team; transcript and summary are saved to the contact"
+    ],
+    "tools": [
+      "GoHighLevel Voice AI"
+    ],
+    "phases": {
+      "diagnose": "Mapped the reasons people call and what should happen for each.",
+      "design": "Designed the call flow, knowledge base, transfer rules and after-hours handling.",
+      "deploy": "Built the voice agent and post-call workflows in the CRM.",
+      "execute": "Handed the agent to the client for review before go-live."
+    },
+    "outcomes": [],
+    "durationWeeks": 8,
+    "complexity": "Low",
+    "lessons": [
+      "Build client review time into the plan; go-live depended on the client approving the agent",
+      "Keep the agent native to the CRM so every call becomes a contact with a transcript and follow-up"
+    ]
+  },
+  {
+    "id": "CS-12",
+    "title": "AI SMS Sales Agent for Lead Reactivation & Appointment Booking",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing agency",
+    "businessDescription": "An agency that provides sales and marketing services to business clients.",
+    "bucket": "Sales",
+    "problem": "Cold and dormant leads were not being followed up, contact rates by phone and email were low, and booking appointments involved a lot of manual back-and-forth. The sales team spent time chasing instead of closing.",
+    "solution": "An always-on AI sales agent built with CloseBot and connected to the CRM. It texts dormant leads, qualifies interest over SMS and books appointments straight to the calendar without human input, with an internal alert when a lead shows interest.",
+    "howItWorks": [
+      "Cross-check the lead list against existing clients so customers are not contacted",
+      "Send a personalised reactivation SMS to each dormant lead",
+      "CloseBot replies to responses, answers questions and qualifies interest",
+      "Interested leads are booked directly onto the calendar",
+      "An internal notification flags interested leads to the team",
+      "Opt-outs and negative replies are handled automatically"
+    ],
+    "tools": [
+      "CloseBot",
+      "GoHighLevel",
+      "HubSpot"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the dormant lead base, the CRM setup and how appointments were being booked.",
+      "design": "Designed the SMS messaging, bot persona, qualification rules and booking flow.",
+      "deploy": "Set up CloseBot, connected it to the CRM and calendar, and tested the workflows.",
+      "execute": "Soft-launched to a small batch of leads, then tuned prompts and increased volume."
+    },
+    "outcomes": [
+      "Soft-launched with a small batch of leads before scaling up",
+      "Negative replies were correctly recognised and left without a bot response",
+      "Opt-out rate stayed low enough to support increasing SMS volume"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Medium",
+    "lessons": [
+      "Make the bot's qualification prompt flexible: a price complaint is an objection to handle, not a reason to disqualify",
+      "Handle contacts with no first name in SMS templates so messages still read naturally",
+      "Contacts with Do Not Disturb set will never receive texts; exclude them from counts",
+      "Agree early how the team wants to be alerted about interested leads (CRM notification, email or Slack)",
+      "Remove deliberate 'human-like' typos from the bot persona if the client finds them unprofessional"
+    ]
+  },
+  {
+    "id": "CS-13",
+    "title": "Unified Client Reporting Dashboard",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency managing social, web and ads for clients",
+    "businessDescription": "Provides social media, website and advertising services and sends clients monthly executive reports.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "Each monthly client report meant pulling numbers by hand from a social analytics tool, a white-label platform for leads, website and ads, and a project tool holding the written narrative, then retyping it all into slides.",
+    "solution": "A single dashboard was planned to pull key metrics from all three sources automatically on a schedule, as a fast first version proving the pipeline before a larger reporting tool is scoped.",
+    "howItWorks": [
+      "Scheduled automation pulls data from the social analytics, white-label platform and project-tool APIs",
+      "Data is combined into one data store",
+      "A single-screen dashboard shows all key client metrics in one place"
+    ],
+    "tools": [
+      "Metricool",
+      "Basecamp",
+      "n8n"
+    ],
+    "phases": {
+      "diagnose": "Mapped the three data sources and the metrics that go into the monthly report.",
+      "design": "Designed the aggregation pipeline and a single-screen layout.",
+      "deploy": "Built the dashboard shell, ready for the data connections.",
+      "execute": "Connect the data sources once access is provided and validate the numbers."
+    },
+    "outcomes": [
+      "Dashboard shell built and live, ready for data connections"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Low",
+    "lessons": [
+      "Secure API access to every data source before the build starts; this project stalled waiting on platform access"
+    ]
+  },
+  {
+    "id": "CS-14",
+    "title": "AI SMS Speed-to-Lead Chatbot",
+    "industry": "Other",
+    "businessType": "Online business generating leads from opt-in and checkout pages",
+    "businessDescription": "An online business that sells through a sales team and generates leads from web opt-ins and checkout pages.",
+    "bucket": "Sales",
+    "problem": "Leads were going cold because there was no automated first response or SMS follow-up. Any lead not called immediately was likely already talking to a competitor.",
+    "solution": "An AI SMS chatbot texts every new lead within 60 seconds of entering the CRM from any source. It qualifies the lead, answers common questions, handles objections and either books an appointment or flags a hot lead to a rep, so reps only step in when a lead is ready.",
+    "howItWorks": [
+      "Lead enters the CRM from any source, including opt-ins and abandoned checkouts",
+      "Bot sends a first text within 60 seconds",
+      "Bot qualifies, answers questions and handles objections",
+      "Bot books a call or escalates a hot lead to a rep",
+      "Old leads from a previous CRM can be loaded for a reactivation campaign"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "CloseBot",
+      "Close CRM",
+      "OnceHub"
+    ],
+    "phases": {
+      "diagnose": "Identified the gap in first response and the lead sources to cover.",
+      "design": "Mapped triggers, qualification flow, objection handling and escalation rules.",
+      "deploy": "Built the CRM workflows and the AI bot.",
+      "execute": "Internal testing of flows and escalation, with end-to-end SMS tests ahead of go-live."
+    },
+    "outcomes": [
+      "Internal testing confirmed conversation flows, objection handling and escalation logic"
+    ],
+    "durationWeeks": 1,
+    "complexity": "Low",
+    "lessons": [
+      "Agree tag and pipeline-stage names for triggers (e.g. abandoned cart, opt-in) before wiring workflows",
+      "Get the booking calendar inside the CRM and the final SMS copy confirmed early; these were the items that held up go-live"
+    ]
+  },
+  {
+    "id": "CS-15",
+    "title": "AI Assistant Write Actions: Create Jobs and Tasks from Chat",
+    "industry": "Software & SaaS",
+    "businessType": "Software company providing a CRM for roofing contractors",
+    "businessDescription": "Builds and sells a job-management CRM used by roofing companies to run jobs, tasks and crews across multiple offices.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "The CRM's in-app AI assistant could answer questions about jobs and data but could not act on them. Staff still had to leave the conversation and click through forms to create jobs or assign tasks, and any AI that writes to live records carries a real risk of creating records users should not be able to create.",
+    "solution": "A write-action framework was added to the assistant's existing tool registry, starting with two modules: Create Job and Create Task. Every write is previewed as a confirmation card and only committed after the user confirms, through the CRM's existing API under the user's own login, so the AI can never do more than the user could do themselves. Each module ships separately so the software company can evaluate it on its own.",
+    "howItWorks": [
+      "User asks the assistant in plain language to create a job or task",
+      "Assistant picks the matching write tool from a whitelisted registry and asks for any missing required details",
+      "Server re-checks the user's permissions and office scope",
+      "A preview card is shown with Confirm, Edit and Cancel",
+      "On confirm, the record is created through the existing CRM API using a single-use token tied to the exact previewed data",
+      "The action is audit-logged, the assignee is notified, and the assistant replies with a link to the new record"
+    ],
+    "tools": [
+      "Laravel",
+      "OpenRouter",
+      "Kimi",
+      "Langfuse",
+      "Redis",
+      "Jira",
+      "GitLab"
+    ],
+    "phases": {
+      "diagnose": "Ran a scoping workshop, reviewed real usage of the read-only assistant, and audited the existing job and task endpoints the writes would reuse.",
+      "design": "Specified the write-action framework, each module, new conversation and pending-action tables, and the confirmation UI and notifications.",
+      "deploy": "Built the framework first, then persistence, the two write modules, assignee notifications and the in-panel confirmation cards.",
+      "execute": "Planned permission and cross-tenant write testing, duplicate-submission testing on staging, user acceptance testing and a branch-by-branch hand-off."
+    },
+    "outcomes": [],
+    "durationWeeks": 4,
+    "complexity": "High",
+    "lessons": [
+      "Route AI writes through the app's existing API rather than the database so validation, business rules and activity history still apply",
+      "Use single-use confirmation tokens bound to the previewed payload plus idempotency keys so double taps and retries cannot create duplicates",
+      "Never trim permission and cross-tenant write testing; writes without the right permission must fail closed",
+      "Ship each write capability as its own ticket and branch so the client can approve features one at a time",
+      "Resolve legacy data-model questions (such as which field assigns a record to an office) before the build starts"
+    ]
+  },
+  {
+    "id": "CS-16",
+    "title": "In-App AI Agent for a CRM, with Security Hardening",
+    "industry": "Software & SaaS",
+    "businessType": "Software company providing a CRM for roofing contractors",
+    "businessDescription": "Builds and sells a multi-tenant job-management CRM used by roofing companies.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "The CRM's built-in assistant could only point users to pages; it could not answer real questions about their jobs, contacts or reports. An engineering review had also found authentication weaknesses that any AI agent would inherit.",
+    "solution": "The assistant was rebuilt as a task-performing, read-only AI agent inside the web CRM. It understands plain-language requests, picks from a server-side whitelist of tools and runs them against the CRM API under the user's own login, covering job and contact lookups, notes and history, reports, schedules, tasks and cross-record questions. Alongside it, the authentication gaps were closed: unprotected routes, unrestricted impersonation, missing login rate limits, non-expiring reset links and a shared default password for invited users.",
+    "howItWorks": [
+      "User asks a question in the CRM's assistant panel",
+      "Agent selects tools from a server-side whitelist",
+      "Every tool call re-checks the user's permissions and is limited to their own company's data",
+      "Results are fetched through the CRM API under the user's own token",
+      "Agent answers, and every call is traced and audit-logged"
+    ],
+    "tools": [
+      "Laravel",
+      "Claude",
+      "OpenRouter",
+      "Kimi",
+      "Langfuse",
+      "Redis"
+    ],
+    "phases": {
+      "diagnose": "Ran a capability workshop and confirmed the read tool list and the security findings to close.",
+      "design": "Designed the tool registry, the tenant scope guard and the authentication fixes.",
+      "deploy": "Built the tenant scope guard first, then the agent platform, the read tools and the assistant panel in parallel with the authentication track.",
+      "execute": "Ran cross-tenant isolation and security regression testing, user acceptance testing and the production rollout."
+    },
+    "outcomes": [
+      "Read-only AI agent delivered on a hardened authentication layer"
+    ],
+    "durationWeeks": 14,
+    "complexity": "High",
+    "lessons": [
+      "Build the tenant scope guard first; every read tool depends on it",
+      "Do not cut cross-tenant isolation or security regression testing to save time",
+      "A sanitised copy of the production database is needed before the build; the repository alone is not enough",
+      "Timelines that assume two engineers working in parallel slip if one engineer covers both tracks",
+      "Let real usage of a read-only agent guide which write actions to build next"
+    ]
+  },
+  {
+    "id": "CS-17",
+    "title": "AI Paid Ads Optimisation & Recommendation Engine",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency running Google Ads, Meta and SEO for dental practices",
+    "businessDescription": "An agency that manages paid search, paid social and SEO for a large portfolio of dental practice clients.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "The agency already had a read-only audit dashboard showing ad and search performance across its client portfolio, but it could not act on what it saw. Spotting wasted spend, budget problems and optimisation opportunities still depended on account managers checking each account by hand.",
+    "solution": "The read-only dashboard was turned into a multi-user optimisation platform with a proper database, Google sign-in with multi-factor authentication, and admin and manager roles. It adds anomaly alerts, automated daily budget management across Google Ads and Meta, and an AI recommendation engine covering pre-approved optimisation modules, all feeding a central approval queue. An MCP server was added so AI assistants can query the dashboard directly.",
+    "howItWorks": [
+      "Pull daily performance data from Google Ads, Meta and Google Search Console into a central database",
+      "Check every account against rules and flag anomalies in the dashboard and by email",
+      "Manage daily budgets automatically across both ad platforms",
+      "Run AI optimisation modules that suggest negative keywords, new keywords, ad copy rewrites, new creative and new ad group or campaign structures",
+      "Send every recommendation to an approval queue so a manager signs off before changes go live",
+      "Expose the data and recommendation tools through an MCP server for AI assistants"
+    ],
+    "tools": [
+      "Supabase",
+      "Railway",
+      "Claude Code",
+      "Google Ads API",
+      "Meta Ads",
+      "Google Search Console",
+      "OpenRouter",
+      "Codex CLI"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the existing read-only dashboard and agreed which optimisation modules were pre-approved for automation.",
+      "design": "Designed the database, authentication, role permissions, alerting and approval-queue flow.",
+      "deploy": "Built the database layer, sign-in and roles, alerts, budget automation and the recommendation modules in parallel tracks.",
+      "execute": "Deployed the recommendation engine and MCP server for client testing and finalised documentation."
+    },
+    "outcomes": [
+      "Recommendation engine deployed that suggests negative keywords, new keywords, ad copy, creative assets and new ad group or campaign structures",
+      "Dashboard upgraded from read-only reporting to an active, multi-user optimisation tool with an approval queue",
+      "MCP server built so AI assistants can work directly with the dashboard data"
+    ],
+    "durationWeeks": 11,
+    "complexity": "High",
+    "lessons": [
+      "Request elevated ad-platform API access (such as a Google Ads developer token upgrade) at kickoff; approval can take weeks and blocks live write features",
+      "Get the client's AI model API keys provisioned early so the recommendation engine can be tested on real data",
+      "Defer non-essential features (audit trail, extra roles, extra alert channels) to a follow-up phase to keep the core delivery tight"
+    ]
+  },
+  {
+    "id": "CS-18",
+    "title": "Onboarding Call to Campaign Brief Automation",
+    "industry": "Church & Faith-Based",
+    "businessType": "Marketing agency serving churches",
+    "businessDescription": "An agency that runs marketing campaigns for churches.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "After every onboarding call, a team member had to re-listen to the recording or read the transcript and type the client's details into a campaign brief by hand. This was slow and repetitive.",
+    "solution": "An n8n automation that watches for new Fathom call transcripts in Google Drive, sends them to Claude to extract the brief details, and writes them into a structured Google Doc that matches the agency's standard brief format.",
+    "howItWorks": [
+      "The account manager runs the onboarding call, recorded with Fathom",
+      "The transcript is saved to Google Drive",
+      "n8n detects the new transcript",
+      "Claude extracts the brief fields from the conversation",
+      "A completed campaign brief is written into a Google Doc in the standard format"
+    ],
+    "tools": [
+      "Fathom",
+      "Google Drive",
+      "n8n",
+      "Claude",
+      "Google Docs"
+    ],
+    "phases": {
+      "diagnose": "Mapped the manual brief-writing step and the fields the standard brief needs.",
+      "design": "Designed the extraction prompt and the document template.",
+      "deploy": "Built the n8n workflow linking Drive, Claude and Google Docs.",
+      "execute": "Ran it on real onboarding transcripts and checked briefs against the standard format."
+    },
+    "outcomes": [],
+    "durationWeeks": 2,
+    "complexity": "Low",
+    "lessons": [
+      "Match the AI output exactly to the format the team already uses so adoption is effortless"
+    ]
+  },
+  {
+    "id": "CS-19",
+    "title": "AI Chat Bot for Booking Sales Calls",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing agency",
+    "businessDescription": "A sales and marketing agency that books discovery calls with prospects for its founder.",
+    "bucket": "Sales",
+    "problem": "Leads interested in a new offer needed to be guided to book a call with the founder, and common questions were taking up staff time.",
+    "solution": "An existing AI chat bot was cleaned up and rewired into a dedicated call-booking and FAQ bot for the new offer, with supporting CRM workflows to route leads and book calls.",
+    "howItWorks": [
+      "Lead enters the CRM and is handed to the AI bot",
+      "Bot answers common questions about the offer",
+      "Bot qualifies the lead and steers them to book a call",
+      "CRM workflows handle booking, tagging and follow-up"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "CloseBot"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the existing bot and identified references to an old campaign that had to be removed.",
+      "design": "Defined the booking and FAQ flow and the questions needed from the client (channel, qualification criteria).",
+      "deploy": "Rebuilt the bot and the CRM workflows end to end.",
+      "execute": "Internal testing, with go-live waiting on final qualification criteria from the client."
+    },
+    "outcomes": [
+      "CRM and bot workflows built end to end"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Low",
+    "lessons": [
+      "When reusing a bot, strip all references to the previous campaign before testing",
+      "Get the communication channel and lead qualification criteria from the client before building; without them the bot cannot go live"
+    ]
+  },
+  {
+    "id": "CS-20",
+    "title": "Social Media to Booked Job Pipeline with Voice & Chat AI",
+    "industry": "Home Services & Trades",
+    "businessType": "Local home-service business that books jobs from social media leads",
+    "businessDescription": "A local service business that wins customers through Facebook, Instagram and local promotion.",
+    "bucket": "Marketing",
+    "problem": "Social media posts and local promotion created interest, but turning that interest into calls and booked jobs depended on manual, slow follow-up. Leads coming from different channels were not handled consistently.",
+    "solution": "A pipeline built 100% inside GoHighLevel with a single AI employee. Social media triggers (comments and messages on Facebook and Instagram) and QR codes that open an SMS start an instant speed-to-lead response using voice and conversational AI, which qualifies the lead and books the job on a service calendar.",
+    "howItWorks": [
+      "A prospect comments or messages on Facebook/Instagram, or scans a QR code that opens an SMS",
+      "The trigger starts an instant speed-to-lead response",
+      "Conversational AI (chat/SMS) or Voice AI qualifies the lead",
+      "Qualified leads are booked onto the service calendar",
+      "Every lead moves through a single sales pipeline from enquiry to booked job"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "GoHighLevel Voice AI",
+      "GoHighLevel Conversation AI",
+      "Facebook",
+      "Instagram"
+    ],
+    "phases": {
+      "diagnose": "Mapped where social and offline leads came from and how slowly they were followed up.",
+      "design": "Designed the social triggers, QR-to-SMS entry, AI conversations, pipeline and service calendar.",
+      "deploy": "Built all workflows, the AI employee and the calendar natively in GoHighLevel.",
+      "execute": "Went live and monitored lead flow from social channels to bookings."
+    },
+    "outcomes": [],
+    "durationWeeks": 3,
+    "complexity": "Medium",
+    "lessons": [
+      "A fully native CRM stack avoids extra third-party subscriptions and integration breakpoints"
+    ]
+  },
+  {
+    "id": "CS-21",
+    "title": "AI Social Media Content & Scheduling Pipeline",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency serving construction and home-improvement contractors",
+    "businessDescription": "A marketing agency that manages social media for contractors in the construction trades.",
+    "bucket": "Marketing",
+    "problem": "Creating and scheduling social media posts for every client was manual work, which limited how many clients the team could serve consistently.",
+    "solution": "An end-to-end social media pipeline was built that uses AI to generate content for each client and then schedules and publishes it automatically through the GoHighLevel social planner.",
+    "howItWorks": [
+      "Store each client's content inputs in Airtable and Google Sheets",
+      "n8n uses AI to generate social posts for each client",
+      "Prepare posts and images for publishing",
+      "Push posts to the GoHighLevel social planner on a schedule",
+      "Posts publish automatically to the client's social accounts"
+    ],
+    "tools": [
+      "n8n",
+      "Airtable",
+      "Google Sheets",
+      "GoHighLevel"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the manual social content and scheduling process.",
+      "design": "Designed the content generation flow and the handoff into the social planner.",
+      "deploy": "Built the AI generation and automated scheduling workflow.",
+      "execute": "Tested publishing end-to-end before QA handover."
+    },
+    "outcomes": [
+      "Automated scheduling and publishing through the GoHighLevel social planner"
+    ],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "Scope image branding (such as automatic logo placement) as its own task; it did not come for free with the content pipeline"
+    ]
+  },
+  {
+    "id": "CS-22",
+    "title": "AI Prospect Signal Detection & Lead Scoring Pipeline",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency serving construction and home-improvement contractors",
+    "businessDescription": "A marketing agency that wins contractors in the construction trades as clients.",
+    "bucket": "Sales",
+    "problem": "The agency had no systematic way to find contractor businesses showing signs that they were ready to switch or find a new marketing partner. Prospecting was manual and not prioritised.",
+    "solution": "A three-stage pipeline collects raw business data, enriches it with company and contact details, and uses AI to score each prospect. The output is a prioritised list of scored prospects ready for outreach.",
+    "howItWorks": [
+      "Collect business profiles (name, address, rating, review count, activity) from the Google Places API",
+      "Add companies from an industry trade directory and the client's own prospect list",
+      "Enrich every company with Apollo.io, whether or not it has a website",
+      "Send each enriched record to Claude to score how likely it is to want a new marketing partner",
+      "Output a ranked, scored prospect list for the sales team"
+    ],
+    "tools": [
+      "n8n",
+      "Google Places API",
+      "Apollo.io",
+      "Claude"
+    ],
+    "phases": {
+      "diagnose": "Agreed the data sources and what signals suggest a business is ready to change marketing partner.",
+      "design": "Designed the collect, enrich and score stages and documented the scoring criteria.",
+      "deploy": "Built the pipeline, wired in each data source and tuned the scoring prompt.",
+      "execute": "Split the build into modular workflows, recorded walkthroughs and handed over to QA."
+    },
+    "outcomes": [
+      "Pipeline collects, enriches and scores prospects end-to-end",
+      "Scoring criteria refined and documented",
+      "Estimated tooling cost of about $200–$400 per month"
+    ],
+    "durationWeeks": 3,
+    "complexity": "Medium",
+    "lessons": [
+      "Google Places returns a capped number of results per search; add pagination to cover the full market",
+      "Many small trade businesses have no website, so enrichment must work from name and address too",
+      "Split one large workflow into modular workflows for easier testing and maintenance",
+      "Make sure AI API credits are funded before testing starts, or scoring stalls"
+    ]
+  },
+  {
+    "id": "CS-23",
+    "title": "Multi-Client Call & Form Lead Tagging Automation",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving home-service contractors",
+    "businessDescription": "An agency that generates calls and form leads for many home-service clients through a shared call tracking account.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "One call tracking account served dozens of clients, and every inbound call and form submission had to be tagged by hand for quality and intent. Manual tagging across that many accounts was slow and inconsistent.",
+    "solution": "An automated tagging system pulls new call records and form submissions on a schedule, checks each one against a defined classification framework and writes quality and intent tags straight back into CallRail, across every client account at once.",
+    "howItWorks": [
+      "Pull new calls and form submissions from CallRail on a schedule",
+      "Analyse each record against the agreed classification framework",
+      "Decide the quality and intent tags for each lead",
+      "Write the tags back into CallRail for the right client account",
+      "Review accuracy and tune the rules to keep tagging reliable"
+    ],
+    "tools": [
+      "n8n",
+      "CallRail"
+    ],
+    "phases": {
+      "diagnose": "Reviewed how calls and forms were being tagged manually across client accounts.",
+      "design": "Defined the classification framework for quality and intent tags.",
+      "deploy": "Built the scheduled retrieval, classification and tag-writing workflow.",
+      "execute": "Ran QA, tuned the logic to restore accuracy and handed over."
+    },
+    "outcomes": [
+      "Calls and form submissions tagged automatically across all client accounts",
+      "Tagging accuracy brought back to around 90% after tuning"
+    ],
+    "durationWeeks": 11,
+    "complexity": "Medium",
+    "lessons": [
+      "Monitor tagging accuracy after launch and be ready to retune; accuracy can drift and need corrective changes",
+      "Get API credentials early; waiting on access can stall a project"
+    ]
+  },
+  {
+    "id": "CS-24",
+    "title": "AI Content Creation & Quality Control for SEO Copywriting",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing agency with an in-house SEO copywriting team",
+    "businessDescription": "An agency that produces SEO content and marketing for multiple client accounts.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Writers spent a lot of time on research, first drafts and checking structure for every piece of SEO content. Quality varied between writers and client accounts, which made it hard to scale output.",
+    "solution": "An AI layer for the copywriting team built with Claude prompts that were turned into reusable skills and instructions. It standardises briefs, generates research, outlines and first drafts, and runs a structured QC check, while writers still review and refine before delivery.",
+    "howItWorks": [
+      "Client brief comes in",
+      "AI does research and creates an outline",
+      "AI writes the first draft",
+      "A writer reviews and edits the draft",
+      "AI runs a quality-control check against the agency's standards",
+      "Final approval and delivery to the client"
+    ],
+    "tools": [
+      "Claude"
+    ],
+    "phases": {
+      "diagnose": "Mapped the copywriting process and found the repetitive, time-heavy steps.",
+      "design": "Wrote and refined prompts for research, drafting and QC, tested against real past content.",
+      "deploy": "Moved the finished prompts into the client's Claude account as skills and instructions.",
+      "execute": "Handed over the workflow for the writing team to use on live content."
+    },
+    "outcomes": [
+      "Full set of prompts for research, drafting and QC written, tested and installed in the team's AI workspace"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Medium",
+    "lessons": [
+      "Get real sample content from the client at the start; prompt testing cannot begin without it and delays push the timeline",
+      "Stress-test prompts against real past content and keep refining until outputs closely match the team's standard (a target such as 80% match is useful)",
+      "Arrange access to the client's own AI account early so prompts can be installed as reusable skills"
+    ]
+  },
+  {
+    "id": "CS-25",
+    "title": "AI Account Manager Email Drafting Tool",
+    "industry": "Church & Faith-Based",
+    "businessType": "Marketing agency serving churches",
+    "businessDescription": "An agency that runs marketing campaigns and funnels for churches.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "Account managers spent a lot of time writing personalised client emails from scratch, such as KPI updates, check-ins and issue follow-ups. They also had to hunt through past conversations and data for context each time.",
+    "solution": "An internal AI tool that pulls context from past HelpScout conversations, internal issue logs and client funnel data, then writes a personalised, on-brand email draft after the account manager answers a short set of questions. Drafts keep each account manager's own voice.",
+    "howItWorks": [
+      "Account manager picks the client and the type of email (KPI update, check-in, issue follow-up)",
+      "They answer a short Q&A about what the email needs to say",
+      "The tool gathers context from past support conversations, issue logs and funnel data",
+      "AI writes a personalised draft in the account manager's voice",
+      "The account manager reviews, edits and sends"
+    ],
+    "tools": [
+      "HelpScout"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the email types account managers write and where they find context.",
+      "design": "Designed the Q&A flow, data sources and voice/brand guidelines for drafts.",
+      "deploy": "Built the tool and connected it to the support inbox, issue logs and funnel data.",
+      "execute": "Rolled it out to account managers and refined draft quality."
+    },
+    "outcomes": [],
+    "durationWeeks": 9,
+    "complexity": "High",
+    "lessons": [
+      "Capture each account manager's writing style so AI drafts still sound like them, not a generic brand voice"
+    ]
+  },
+  {
+    "id": "CS-26",
+    "title": "Unified Client Intelligence Hub (Custom CRM)",
+    "industry": "Professional Services",
+    "businessType": "Client-services firm running programmes for business clients",
+    "businessDescription": "A small professional services firm that manages client relationships across calls, texts, email, meetings and project tools.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "Client conversations were spread across a phone and SMS app, several Gmail inboxes, the CRM pipeline, video meetings and notes, a task board and two file stores. Getting a full picture of any client meant logging into many systems, so context was lost, handoffs were inconsistent and leads were missed.",
+    "solution": "A custom web app gives one profile per client and lead that pulls in activity from every tool without replacing any of them. It shows contact details, full activity history, pipeline stage, open tasks, linked files and meetings, plus a unified inbox across all Gmail accounts, two-way task sync and a booking layer with per-person booking pages.",
+    "howItWorks": [
+      "Webhooks and APIs from each tool (phone/SMS, email, CRM, meetings, tasks, files) feed an automation layer",
+      "Events are matched to the right contact and company and stored in one database",
+      "Meeting recordings and notes are linked to contacts, and unmatched meetings go to a review list",
+      "Staff see one timeline per client with tasks, files and pipeline stage",
+      "Outbound email and texts can be sent from the hub, and tasks sync both ways with the task board"
+    ],
+    "tools": [
+      "Next.js",
+      "Supabase",
+      "n8n",
+      "Gmail API",
+      "Google Calendar",
+      "Zoom",
+      "Fathom",
+      "Claude",
+      "Quo (OpenPhone)",
+      "GoHighLevel",
+      "Monday.com",
+      "Google Drive",
+      "Dropbox",
+      "Vercel",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Mapped every tool the team used and where client context was being lost.",
+      "design": "Designed a single contact-and-company data model, role-based access and the integration plan for each tool.",
+      "deploy": "Built the app shell and authentication, then connected each tool one by one: phone/SMS, CRM, email, meetings, tasks and file storage.",
+      "execute": "Tested each integration with the team, fixed sync issues and polished the interface."
+    },
+    "outcomes": [
+      "Outbound texting, CRM sync, meeting sync and task-board sync all working from one hub",
+      "New client records automatically get a linked file-storage folder",
+      "Meeting recordings now link to the right contact more reliably, and unrelated meetings are no longer logged"
+    ],
+    "durationWeeks": 18,
+    "complexity": "High",
+    "lessons": [
+      "Request access to every third-party platform (including two-factor approvals) at kickoff; missing access was the main source of delay",
+      "Match meetings to contacts carefully and give unmatched items a review queue instead of guessing",
+      "Plan for one contact linked to several companies from the start",
+      "Webhook-based sync can lag; tune it so inbound replies arrive in seconds"
+    ]
+  },
+  {
+    "id": "CS-27",
+    "title": "Lead Qualification & Routing Chatbot for Webinar Opt-ins",
+    "industry": "Church & Faith-Based",
+    "businessType": "Church marketing agency offering both done-for-you services and a self-serve course",
+    "businessDescription": "A marketing agency for churches that sells both a done-for-you service and a lower-cost do-it-yourself course.",
+    "bucket": "Sales",
+    "problem": "Paid ads driving people to a video training were producing a large number of opt-in leads, but follow-up was done by hand by one team member trying to book calls or push people to the self-serve offer. That did not scale.",
+    "solution": "A closed bot flow was built that qualifies each new lead and routes them by church size. Larger churches are pushed to book a call with the sales team, and smaller churches are pushed to sign up for the self-serve course.",
+    "howItWorks": [
+      "Lead opts in through the video training funnel",
+      "Bot starts a conversation and asks qualifying questions, including church size",
+      "If the church is above the size threshold, bot pushes the lead to book a sales call",
+      "If the church is below the threshold, bot pushes the lead to sign up for the self-serve course"
+    ],
+    "tools": [],
+    "phases": {
+      "diagnose": "Reviewed the opt-in volume and the manual follow-up process.",
+      "design": "Designed the qualification questions and the routing rule based on church size.",
+      "deploy": "Built the bot flow and the two routing paths.",
+      "execute": "Launched the bot on new opt-in leads."
+    },
+    "outcomes": [],
+    "durationWeeks": 2,
+    "complexity": "Low",
+    "lessons": []
+  },
+  {
+    "id": "CS-28",
+    "title": "Two-Way Project Sync Between Internal and Contractor Tools",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Boutique digital marketing agency using white-label contractors",
+    "businessDescription": "A small agency that manages internal work in one project tool while its white-label contractors work in a different one.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "The owner re-entered every task in both project tools by hand. The owner then visited several platforms to compile each client update email, which took a lot of time for the owner and an assistant.",
+    "solution": "An n8n workflow keeps ClickUp and Basecamp in two-way sync: tasks, updates and comments created in one appear in the other. A translation layer maps ClickUp's task-and-status model to Basecamp's thread-based model and shares only agreed fields with contractors. A second phase brings reporting data into one view for client update emails.",
+    "howItWorks": [
+      "A task, update or comment is created in ClickUp or Basecamp",
+      "n8n detects the change",
+      "A translation layer maps statuses and structure between the two tools",
+      "Only agreed fields are written to the contractor-facing tool",
+      "Changes flow back the other way automatically"
+    ],
+    "tools": [
+      "n8n",
+      "ClickUp",
+      "Basecamp",
+      "Vendasta",
+      "Metricool"
+    ],
+    "phases": {
+      "diagnose": "Mapped how work moved between the internal tool, the contractor tool and the reporting platforms.",
+      "design": "Designed a translation layer between the two tools' different structures and agreed which fields contractors may see.",
+      "deploy": "Built the sync, tested it in a sandbox and then on live client projects.",
+      "execute": "Exported the workflow, imported it into the client's own n8n account and retested."
+    },
+    "outcomes": [
+      "Two-way sync live on real client projects: task creation, updates and comments sync both ways",
+      "Double entry between the two project tools removed"
+    ],
+    "durationWeeks": 3,
+    "complexity": "Medium",
+    "lessons": [
+      "Task-based and thread-based project tools need a translation layer, not a field-for-field copy",
+      "Expose only agreed fields to contractors so internal data stays private",
+      "Some tools need admin-level access for API work; a sandbox can help you find workarounds",
+      "Do a dry run with no side effects, then clean up and verify removal of all test data"
+    ]
+  },
+  {
+    "id": "CS-29",
+    "title": "Lead Data Migration from Spreadsheets to a Database",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency tracking leads for many clients",
+    "businessDescription": "An agency that captures leads for its clients through call and form tracking and reports on them in an internal operations system.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Incoming leads were written by n8n workflows into Google Sheets. When someone changed a column header, the workflow broke, and more than a thousand leads went unprocessed over two months.",
+    "solution": "Google Sheets was replaced with a structured Supabase (PostgreSQL) database. The n8n write path was rebuilt, historical data was migrated, read-only and editing interfaces were added, and Slack alerts now fire when a workflow fails.",
+    "howItWorks": [
+      "WhatConverts sends new leads to n8n",
+      "n8n cleans and standardises the data (names, two-letter states, five-digit zip codes, lead sources)",
+      "Leads are written to Supabase instead of a spreadsheet",
+      "Dashboards and an editing interface read from the database",
+      "Workflow failures trigger a Slack alert",
+      "Weekly, monthly and yearly snapshots keep historical data, and a CSV import brings in older records"
+    ],
+    "tools": [
+      "n8n",
+      "Supabase",
+      "PostgreSQL",
+      "WhatConverts",
+      "Google Sheets",
+      "Slack",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Traced the lead backlog to spreadsheet header changes breaking the workflow.",
+      "design": "Designed the database schema, the new write path and data-cleaning rules.",
+      "deploy": "Rebuilt the n8n workflow, migrated data and built the dashboard and editing interfaces.",
+      "execute": "Fixed data-quality issues the client flagged, added paid-search fields, cut over to the new system and set up alerts."
+    },
+    "outcomes": [
+      "Core migration to the new database completed",
+      "Automatic data sync, full switch-over to the new workflow and automated failure alerts in place"
+    ],
+    "durationWeeks": 9,
+    "complexity": "Medium",
+    "lessons": [
+      "Spreadsheets as a database break silently when someone renames a column; a real schema prevents this",
+      "Standardise formats (state codes, zip codes, lead sources) at ingestion",
+      "Have the client review sample data before final cutover",
+      "Snapshots can preserve history without a large data-migration project",
+      "Get permission to update the client's automation instance early"
+    ]
+  },
+  {
+    "id": "CS-30",
+    "title": "Website Edit Request Intake & Prioritisation System",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "SEO and website agency serving local service businesses",
+    "businessDescription": "An agency that builds and maintains websites and SEO for local service businesses and handles a steady flow of site edit requests.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Website edit requests came in through a single Slack channel with no tasks, urgency levels, owners or backlog visibility. As volume grew, team members were spending one and a half to two hours a day just scrolling the channel to work out what to do next.",
+    "solution": "An automated intake system captures each edit request from Slack, pulls out the key details (site, edit type, urgency, due date), creates a fully filled-in ClickUp task, assigns it by workload rules, confirms receipt to the requester and starts SLA tracking. A ClickUp dashboard shows open work, ageing requests, workload per person and volume trends.",
+    "howItWorks": [
+      "Watch the Slack channel for new edit requests",
+      "Extract site name, edit type, urgency and due date from the message",
+      "Create a ClickUp task with all fields filled in",
+      "Assign the task based on workload rules",
+      "Reply in Slack to confirm the request was received",
+      "Track SLA timing and show backlog, ageing and workload on a ClickUp dashboard"
+    ],
+    "tools": [
+      "n8n",
+      "Slack",
+      "ClickUp"
+    ],
+    "phases": {
+      "diagnose": "Measured how much time the team lost working out priorities from the Slack channel.",
+      "design": "Defined the request fields, urgency rules, assignment logic and dashboard views.",
+      "deploy": "Built the Slack-to-ClickUp intake workflow, assignment rules and dashboard.",
+      "execute": "Completed the full build, ready to connect to the live workspaces."
+    },
+    "outcomes": [],
+    "durationWeeks": 2,
+    "complexity": "Medium",
+    "lessons": [
+      "Confirm which Slack and project-management workspaces will be connected before go-live; this can hold up launch after the build is done"
+    ]
+  },
+  {
+    "id": "CS-31",
+    "title": "Voice AI Receptionist for Inbound Call Qualification & Booking",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving home-service contractors",
+    "businessDescription": "An agency that provides SEO and digital marketing for home-service contractors.",
+    "bucket": "Sales",
+    "problem": "Inbound sales calls needed a person to answer, qualify the caller and book a discovery call. Calls outside staff availability risked going unanswered.",
+    "solution": "An automated inbound call system using GoHighLevel Voice AI. The AI answers the phone, asks qualifying questions and books qualified callers into a discovery call, removing the need for a human receptionist for this step.",
+    "howItWorks": [
+      "An inbound call is answered by the Voice AI agent",
+      "The agent asks a set of qualifying questions",
+      "Qualified callers are offered times and booked onto the discovery-call calendar",
+      "Call details and outcome are logged against the contact in the CRM"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "GoHighLevel Voice AI"
+    ],
+    "phases": {
+      "diagnose": "Reviewed how inbound calls were answered and what made a caller qualified.",
+      "design": "Wrote the call script, qualification questions and booking rules.",
+      "deploy": "Configured the Voice AI agent, calendar and CRM logging in GoHighLevel.",
+      "execute": "Tested calls end to end and put the system live."
+    },
+    "outcomes": [
+      "System live, answering, qualifying and booking inbound discovery calls without a human receptionist"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Low",
+    "lessons": []
+  },
+  {
+    "id": "CS-32",
+    "title": "Bi-Weekly AI Newsletter Compiler",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Boutique digital marketing agency",
+    "businessDescription": "A small agency that publishes a regular newsletter and manages marketing for a handful of retainer clients.",
+    "bucket": "Marketing",
+    "problem": "Putting together a recurring newsletter meant manually reading several source websites and writing the issue from scratch every time, which took real effort for a small team.",
+    "solution": "An n8n workflow runs every two weeks: it scrapes a set list of source websites, uses an AI agent to write the newsletter from that content, and saves it as an email draft for a person to review and send. Scraping and writing are separate stages so each can be tuned, and nothing is sent automatically.",
+    "howItWorks": [
+      "A schedule triggers the workflow every two weeks",
+      "The workflow scrapes a defined set of source websites",
+      "An AI agent using the Claude API writes the newsletter in the agency's style and branding",
+      "The finished newsletter is saved as an email draft",
+      "A person reviews and sends it"
+    ],
+    "tools": [
+      "n8n",
+      "Claude"
+    ],
+    "phases": {
+      "diagnose": "Agreed the source websites, frequency and newsletter format.",
+      "design": "Split the workflow into a scraping stage and a writing stage, with a human-review draft step.",
+      "deploy": "Built and tested the workflow, then added the client's branding.",
+      "execute": "Moved the workflow into the client's own n8n account, connected their credentials and email, retested, and handed over with a walkthrough video."
+    },
+    "outcomes": [
+      "Newsletter is compiled automatically every two weeks and saved as a draft for review",
+      "Workflow built to be reusable for other clients who need newsletters or blog roundups"
+    ],
+    "durationWeeks": 3,
+    "complexity": "Low",
+    "lessons": [
+      "Keep a human in the loop: stop at a draft rather than auto-sending",
+      "Separate content gathering from content writing so each can be adjusted on its own",
+      "Get access to the client's automation platform and branding assets early; waiting on them caused most of the delay"
+    ]
+  },
+  {
+    "id": "CS-33",
+    "title": "Accountancy Deadline, Job and Review Control Dashboard",
+    "industry": "Professional Services",
+    "businessType": "Accountancy practice",
+    "businessDescription": "A UK accountancy practice preparing tax returns and statutory filings for hundreds of business and personal clients.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Deadlines, jobs and reviews were all tracked in spreadsheets. Each month staff read the sheet to work out which returns were due and hand-wrote emails asking clients for records, job progress depended on someone updating the sheet, and jobs waiting for partner review piled up with no alerts.",
+    "solution": "A secure, compliance-first dashboard replaced the spreadsheets with three connected parts: automated deadline monitoring with personalised client outreach, live job management and progress reporting, and a review queue that enforces a one-week sign-off target. Outreach emails are created as editable drafts and sent through the practice's own Outlook, so staff work in one system. An earlier no-code prototype was rebuilt on an auditable stack so the product can later be offered to other practices.",
+    "howItWorks": [
+      "Client records are imported from spreadsheets or practice-management software",
+      "Deadline monitor tracks tax, company filing and VAT dates",
+      "Editable outreach drafts request records and are sent through the practice's Outlook",
+      "Records received turn into jobs allocated to staff and tracked through stages",
+      "Ready jobs enter a review queue with a day-5 nudge and day-7 red flag",
+      "Weekly progress and review-queue summaries go out every Friday"
+    ],
+    "tools": [
+      "Microsoft 365 / Outlook",
+      "Xero Practice Manager",
+      "Base44 (prototype)",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the prototype, the spreadsheet workflow and the practice's regulatory obligations.",
+      "design": "Designed the deadline engine, job stages, review rules and a single-practice data model ready for multiple practices later.",
+      "deploy": "Rebuilt the system, connected Outlook for sending and reading mail, and added two-factor sign-in, audit logging and secure document storage.",
+      "execute": "Ran data protection and compliance reviews, redesigned the dashboard and tested live email, then scoped phase two."
+    },
+    "outcomes": [
+      "Email sending through the practice's Outlook works end to end and appears in the audit log",
+      "Communications centre shows real client mail instead of sample data",
+      "Data protection audit passed on encryption, two-factor sign-in, audit log, and client export and erasure",
+      "Dashboard redesign passed the full automated test suite"
+    ],
+    "durationWeeks": 12,
+    "complexity": "High",
+    "lessons": [
+      "In regulated industries, rebuild a no-code prototype on an auditable stack rather than hardening it",
+      "Match inbound emails to clients by business domain and exclude free-mail domains",
+      "Prove a Microsoft 365 mail connection on a test tenant you control before connecting the client's",
+      "Run data protection and compliance reviews during the build, not after",
+      "Hosting-provider incidents can pause deployments; keep the live site stable and queue releases"
+    ]
+  },
+  {
+    "id": "CS-34",
+    "title": "Automated Before-and-After Video Ad Engine",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Paid advertising agency for local service businesses",
+    "businessDescription": "Runs paid social advertising for local service businesses and needs a steady flow of new video creative.",
+    "bucket": "Marketing",
+    "problem": "Keeping ad accounts supplied with fresh video creative needed editors, which limited volume and added cost. The agency already had a large library of client footage that was not being used at scale.",
+    "solution": "An automated production line turns the existing footage library into short 10 to 15 second outcome-focused transformation ads. Footage is indexed and auto-tagged by AI, before-and-after clips are paired, ads are rendered in batches across three formats and aspect ratios, and a review queue lets the team approve, reject or regenerate in bulk.",
+    "howItWorks": [
+      "AI indexes and tags the client footage library",
+      "Matching before-and-after clips are paired automatically",
+      "AI writes overlay copy and adds music and brand elements",
+      "Ads render in batches across three formats and aspect ratios",
+      "Team approves, rejects or regenerates in a review queue",
+      "Approved ads are delivered automatically"
+    ],
+    "tools": [
+      "TwelveLabs",
+      "Make.com",
+      "Creatomate",
+      "Airtable",
+      "Claude",
+      "Google Drive",
+      "Epidemic Sound"
+    ],
+    "phases": {
+      "diagnose": "Audited the existing video automation, broke down winning ads and set up footage indexing and pair matching.",
+      "design": "Designed three ad formats in three aspect ratios, the overlay copy engine and the music and brand layer.",
+      "deploy": "Built the batch queue, batch runner, reject-and-regenerate loop, delivery and error handling.",
+      "execute": "Ran a volume QA batch, calibrated output and wrote the SOP and handover."
+    },
+    "outcomes": [
+      "Multi-client testing completed",
+      "Estimated tooling cost of roughly $170 to $210 a month, with no editor time per ad"
+    ],
+    "durationWeeks": 5,
+    "complexity": "High",
+    "lessons": [
+      "Batch volume can require upgrading the database tool's plan before deployment",
+      "Commercial ads need a paid music licence; plan for it before scaling",
+      "Get real service areas, contact details and call-to-action wording per end client before producing at scale"
+    ]
+  },
+  {
+    "id": "CS-35",
+    "title": "AI Call Coaching and QA System",
+    "industry": "Church & Faith-Based",
+    "businessType": "Marketing and website agency serving churches",
+    "businessDescription": "Provides websites and marketing services to churches, with sales, onboarding and account management teams on calls every day.",
+    "bucket": "Sales",
+    "problem": "Most lost clients traced back to service problems during onboarding and follow-up breakdowns later in the relationship. Both started on calls, and nobody had time to review every call to catch them.",
+    "solution": "Every eligible recorded call is graded automatically against the company's own playbooks. The person who led the call gets a short coaching email (manager copied) with one specific win, two or three fixes backed by timestamps and quotes, and one habit to practise. Urgent issues such as overpromising, off-policy pricing, an upset client or talk of cancelling trigger same-day alerts, and directors and leadership get a weekly rollup built on real call data.",
+    "howItWorks": [
+      "Call transcript becomes available in the meeting recorder",
+      "Skip check removes internal 1:1s, HR calls, short calls, no-shows and webinars, logging the reason",
+      "Eligible calls are sorted by call type (unknown types go to a review list)",
+      "AI grades the call against the matching rubric and saves scores",
+      "Coaching email goes to the call lead with manager copied, plus instant alerts when triggered",
+      "Every Monday, department and company rollups are sent to leadership"
+    ],
+    "tools": [
+      "Fathom",
+      "Claude",
+      "Claude Code",
+      "Airtable",
+      "GoHighLevel"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the client's prototype and training document defining call types, rubrics, alerts and routing.",
+      "design": "Mapped 11 call types and rubrics, routing rules, quiet hours and email formats to the staff roster.",
+      "deploy": "Built per-call grading, alerts, weekly rollups and error alerts, reading client status from the CRM with read-only access.",
+      "execute": "Ran a calibration batch on recent calls, compared against leadership scores and prepared the handover pack."
+    },
+    "outcomes": [
+      "Calibration run processed 100 calls and graded 58 with no failures",
+      "Operating cost of about $0.24 per graded call (roughly $55 a month)",
+      "On a live test call the coach correctly flagged an overpromise and off-policy pricing",
+      "Client calls were correctly sorted by churn risk"
+    ],
+    "durationWeeks": 4,
+    "complexity": "High",
+    "lessons": [
+      "The meeting recorder's API caps results per query; paginate so a backfill covers the full date range",
+      "Group-call detection can wrongly skip a call when staff join from several email addresses",
+      "Calibrate against human scores before sending coaching emails to staff",
+      "Clarify pricing and policy rules before go-live; an unclear policy produced low scores across the board"
+    ]
+  },
+  {
+    "id": "CS-36",
+    "title": "Automated Weekly SEO Metrics Rollup",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving home-service contractors",
+    "businessDescription": "An agency that runs SEO for home-service and trades businesses and reports on results every week.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "Building the weekly SEO rollup meant logging into several platforms and compiling numbers by hand for every client. It took time and made consistent, accurate reporting hard.",
+    "solution": "An automated weekly reporting system pulls performance data from Google Analytics 4, CallRail, Ahrefs and Google Search Console and writes a clean, structured summary to a shared Google Sheet every Monday morning, covering all clients at once.",
+    "howItWorks": [
+      "Run every Monday morning on a schedule in n8n",
+      "Pull traffic and conversion data from Google Analytics 4",
+      "Pull search performance from Google Search Console and SEO metrics from Ahrefs",
+      "Pull call volume from CallRail",
+      "Write one structured summary per client into a shared Google Sheet"
+    ],
+    "tools": [
+      "n8n",
+      "Google Analytics 4",
+      "Google Search Console",
+      "Ahrefs",
+      "CallRail",
+      "Google Sheets",
+      "Google Cloud Console"
+    ],
+    "phases": {
+      "diagnose": "Documented the manual weekly rollup and the metrics pulled from each platform.",
+      "design": "Designed the sheet layout and the data each source needed to supply per client.",
+      "deploy": "Built the n8n workflow and connected each data source.",
+      "execute": "Tested the live data pulls and prepared filtering of the data to the client's needs."
+    },
+    "outcomes": [
+      "Data now pulls automatically from Google Analytics, Google Search Console and CallRail into the weekly sheet"
+    ],
+    "durationWeeks": 12,
+    "complexity": "Medium",
+    "lessons": [
+      "Agree exactly which filtered metrics the client wants early; filtering and cleanup can extend delivery past the target date"
+    ]
+  },
+  {
+    "id": "CS-37",
+    "title": "Member Sales Leaderboard and Monthly Submission System",
+    "industry": "Education & Coaching",
+    "businessType": "Business coaching academy for home-service company owners",
+    "businessDescription": "Runs a membership coaching programme where member companies share results and compete for annual awards.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "The academy needed member companies to report their sales teams' revenue every month and show rankings to all members. Numbers also feed an annual award, so they had to be final, fair and on time, and chasing late submissions by hand was not workable.",
+    "solution": "A password-protected results site gives each company a rep roster, a monthly submission form for team leaders, and side-by-side monthly and annual leaderboards. Email and text reminders go only to leaders who have not submitted yet, and corrections or roster changes go through short forms that an admin must approve before anything changes on the board.",
+    "howItWorks": [
+      "Load each member company's roster of reps and team leaders",
+      "Submissions open on a set day each month; leaders submit revenue per rep",
+      "Automated email and SMS reminders go only to leaders who haven't submitted",
+      "Monthly and annual leaderboards update automatically",
+      "Corrections and roster changes are requested by form and applied only after admin approval"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Confirmed the submission rules, award requirements and who approves changes.",
+      "design": "Built a clickable preview with sample data in the academy's branding so members could see it before data collection began.",
+      "deploy": "Load the real roster, connect the reminders through the CRM and switch off preview mode.",
+      "execute": "Test reminders end to end and go live ahead of the first monthly submission window."
+    },
+    "outcomes": [
+      "Branded preview live on the academy's own subdomain",
+      "Admin roles set up and leaderboards made mobile-friendly"
+    ],
+    "durationWeeks": 5,
+    "complexity": "Medium",
+    "lessons": [
+      "Clean the roster before loading: the same company can appear twice under different names with overlapping reps",
+      "Collect team-leader phone numbers and SMS opt-outs early, because reminders depend on them",
+      "Agree simple tie-break rules up front, e.g. if two leaders submit for the same rep, the first figure stands",
+      "A clickable preview with sample data gets buy-in before real data exists"
+    ]
+  },
+  {
+    "id": "CS-38",
+    "title": "Client Health Dashboard (Ads + CRM in One View)",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Paid social marketing agency running Meta ads and CRM funnels for clients",
+    "businessDescription": "An agency that runs Meta ad campaigns for clients and manages their leads and appointments in GoHighLevel.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "Account managers worked across two disconnected systems: the ads manager for campaign results and the CRM for leads, appointments and sales. There was no single place to see whether a client was doing well or at risk, so problems were caught late and a lot of time went into pulling data by hand.",
+    "solution": "An internal web dashboard joins Meta and GoHighLevel data at the campaign level. Account managers get a green, yellow or red health view across all clients on cost per lead, booking rate, show-up rate and close rate, and can action project tasks and see billing status without leaving the tool.",
+    "howItWorks": [
+      "Audit ad links to make sure the campaign ID is passed through UTM parameters into CRM lead records",
+      "Pull campaign performance from Meta and leads, appointments and sales from GoHighLevel",
+      "Join the two data sets on campaign ID",
+      "Score each client green, yellow or red on cost per lead, booking, show-up and close rates",
+      "Show ClickUp tasks and Stripe billing status alongside each client"
+    ],
+    "tools": [
+      "Meta Ads",
+      "GoHighLevel",
+      "ClickUp",
+      "Stripe",
+      "Vercel",
+      "Claude Code"
+    ],
+    "phases": {
+      "diagnose": "Audited UTM tracking to confirm ad data and CRM leads could be matched before any UI work.",
+      "design": "Defined the health metrics, status thresholds and dashboard layout.",
+      "deploy": "Built the web app and the data connections to the ad platform, CRM, task tool and billing.",
+      "execute": "Confirmed the dashboard was populating data from all connected platforms."
+    },
+    "outcomes": [
+      "Dashboard populating data from the ad platform, CRM, task manager and billing system in one view"
+    ],
+    "durationWeeks": 1,
+    "complexity": "Medium",
+    "lessons": [
+      "Audit UTM tracking first; if campaign IDs do not reach CRM records, ad and CRM data cannot be joined"
+    ]
+  },
+  {
+    "id": "CS-39",
+    "title": "Branded Client Onboarding Launchpad in the CRM",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency serving medical practices",
+    "businessDescription": "Provides marketing services to doctors and medical practices, each set up in their own CRM sub-account.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "New clients were onboarded through scattered emails, so it was hard for clients to know what to do next and hard for the team to see who was stuck.",
+    "solution": "A single branded onboarding page was built in the CRM and deployed into each new client's sub-account. It shows a welcome video, a live progress bar and the onboarding steps grouped by deadline. Progress is stored on the client's CRM record, several steps complete automatically from form submissions and appointments, the rest are ticked off by the team, and staff get email alerts on key steps.",
+    "howItWorks": [
+      "New client's sub-account gets the master onboarding page",
+      "Client sees steps grouped by deadline with a progress bar",
+      "Form submissions and booked appointments auto-complete matching steps",
+      "Team ticks off steps that can't be detected automatically",
+      "Staff get email alerts when key steps are completed",
+      "A celebration milestone unlocks at 100%"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "JotForm",
+      "Loom"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the mock-up, confirmed how to roll it out per sub-account and mapped which steps could auto-complete.",
+      "design": "Designed the progress data model, completion rules and notification logic.",
+      "deploy": "Built the custom page, the progress connection, auto-completion workflows and manual tick-off.",
+      "execute": "Applied client revisions, set up alerts and wrote a setup guide and walkthrough for adding new clients."
+    },
+    "outcomes": [
+      "Client confirmed the build complete and ready for new clients",
+      "Email alerts fire when key onboarding steps are completed",
+      "Written setup guide for adding a new client sub-account"
+    ],
+    "durationWeeks": 5,
+    "complexity": "Medium",
+    "lessons": [
+      "Store progress on the CRM contact record, not the browser, so it survives device changes",
+      "Never put private CRM API keys in page code",
+      "Keep steps that can't be detected reliably as manual in version one",
+      "Expect step order and wording to change during review; build the page so steps are easy to reorder"
+    ]
+  },
+  {
+    "id": "CS-40",
+    "title": "Multi-Brand AI Lead Engagement and Booking Bot",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing company running several brands",
+    "businessDescription": "A sales and marketing company that runs paid ads and web forms for several brands, each with its own leads.",
+    "bucket": "Sales",
+    "problem": "Leads from website, Meta and CRM forms only triggered an email notification and were added to a tracking sheet by hand. An existing AI chatbot subscription sat unused, and increasing ad spend would only have made the manual bottleneck worse.",
+    "solution": "All inbound lead sources were unified into HubSpot as the single system of record, with each contact tagged by brand at submission. A brand-specific CloseBot agent connected to HubSpot engages each lead immediately, pre-qualifies them and books an appointment, with a live-agent handoff so a person can take over at any point.",
+    "howItWorks": [
+      "A lead submits a WordPress, Meta or GoHighLevel form",
+      "The contact is created in HubSpot and tagged with its brand",
+      "The matching brand's CloseBot agent starts the conversation by SMS",
+      "The bot pre-qualifies the lead and books it into the right calendar",
+      "A team member can take over the conversation at any time"
+    ],
+    "tools": [
+      "HubSpot",
+      "CloseBot",
+      "WordPress",
+      "Meta Lead Ads",
+      "GoHighLevel"
+    ],
+    "phases": {
+      "diagnose": "Found that a past bot campaign underperformed because of upstream lead sourcing, not the bot itself.",
+      "design": "Designed one central lead flow, brand segmentation at submission and a bot per brand.",
+      "deploy": "Built and connected the bots and workflows for each brand and tested them end to end.",
+      "execute": "Added another brand, finalised SMS copy and calendar links, and recorded walkthrough videos."
+    },
+    "outcomes": [
+      "Manual entry of leads into a tracking sheet removed",
+      "Bots and workflows for each brand fully tested end to end"
+    ],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "When a bot underperforms, check the lead source and data flow before blaming the bot",
+      "Segment leads by brand at the moment of submission so the right bot answers",
+      "Bots need final SMS copy and real calendar links before end-to-end testing; collect them early",
+      "Prove the flow works before scaling ad spend"
+    ]
+  },
+  {
+    "id": "CS-41",
+    "title": "Automated Meta Campaign Builder from Approved Briefs",
+    "industry": "Church & Faith-Based",
+    "businessType": "Church marketing agency running Meta ad campaigns for churches",
+    "businessDescription": "A marketing agency whose media buyers build and manage Meta ad campaigns for many church clients.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Media buyers built every Meta campaign by hand, entering settings, ad sets, creatives, lead forms and ads one at a time. This manual work was the main limit on how many accounts each buyer could handle.",
+    "solution": "Once a campaign brief is approved, the system reads it, pulls the client's data and calls the Meta Graph API to build the full campaign structure automatically. The campaign is published and then immediately paused so a media buyer can review it before anything goes live.",
+    "howItWorks": [
+      "Media buyer approves a campaign brief",
+      "System reads the brief and pulls the client's data from Airtable and GoHighLevel",
+      "n8n calls the Meta Graph API to create the campaign, ad sets, lead forms and ads",
+      "Campaign publishes and is paused straight away",
+      "Media buyer reviews and switches it on"
+    ],
+    "tools": [
+      "n8n",
+      "GoHighLevel",
+      "Airtable",
+      "Meta Graph API"
+    ],
+    "phases": {
+      "diagnose": "Mapped every manual step media buyers took to build a campaign in the ads manager.",
+      "design": "Designed the brief format and how each brief field maps to the campaign structure.",
+      "deploy": "Built the brief-to-campaign workflow using placeholder data while the brief template was finalised.",
+      "execute": "Recorded a walkthrough and handed over for review."
+    },
+    "outcomes": [],
+    "durationWeeks": 2,
+    "complexity": "High",
+    "lessons": [
+      "Publish then pause automatically so a human always reviews before spend starts",
+      "Use placeholder data to keep building while the brief template is still waiting for approval"
+    ]
+  },
+  {
+    "id": "CS-42",
+    "title": "Automated Contact Sourcing Agent for a Niche Prospect List",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing firm that sells into high-school athletics programmes",
+    "businessDescription": "A firm that needed verified contact details for the head coach of a specific sport at every high school in a multi-state region.",
+    "bucket": "Sales",
+    "problem": "There was no ready-made list of the right decision-makers. Finding each school's current head coach, with a working email and phone number, by hand across thousands of schools was not practical.",
+    "solution": "An automated pipeline builds a master list of schools, finds the current head coach (with the athletic director as a second contact), and collects a verified email and phone number where available. It produces a clean, source-cited dataset. It was proven on a one-state pilot against a 90% accuracy target, then scaled to the wider region without a rebuild.",
+    "howItWorks": [
+      "Build a master list of schools from public state athletic-association directories",
+      "Scrape each school's athletics pages and district staff directories for the head coach's name and phone",
+      "Work out email patterns from official education-department staff directories",
+      "Verify emails for deliverability with an email-verification API",
+      "Flag gaps and low-confidence rows for review, sort by confidence and export per-region spreadsheets"
+    ],
+    "tools": [
+      "Hunter",
+      "Web scraping",
+      "Excel"
+    ],
+    "phases": {
+      "diagnose": "Chose a pilot state with a clean public directory to prove accuracy against.",
+      "design": "Designed the sourcing, email-inference and verification steps and the output format.",
+      "deploy": "Built and tested the pipeline end to end on small batches, then on the full pilot.",
+      "execute": "Scaled to the remaining states, ran email verification and delivered the final lists."
+    },
+    "outcomes": [
+      "Pilot reached about 86% email coverage on named head coaches",
+      "Full run processed nearly 3,000 schools, finding about 1,500 coaches and about 820 email addresses",
+      "Same pipeline scaled from one pilot state to the full region without a rebuild"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Medium",
+    "lessons": [
+      "A single official staff directory can reveal email domains and patterns for dozens of districts at once",
+      "Inferred emails must go through a deliverability check before any outreach; budget for verification-tool credits",
+      "Add safeguards so blank or incomplete records cannot stall a long run, and make runs resumable",
+      "Private schools often hide contact details behind profile pages and need extra handling"
+    ]
+  },
+  {
+    "id": "CS-43",
+    "title": "Online Course Completion & Churn-Prevention Automation",
+    "industry": "Church & Faith-Based",
+    "businessType": "Church marketing agency that sells a do-it-yourself ads course to churches",
+    "businessDescription": "A marketing agency for churches that offers a self-serve course teaching churches to run their own ad campaigns.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "A meaningful share of course buyers signed up, never logged in, and quietly churned. Nobody was watching progress, so by the time someone noticed, it was too late to step in.",
+    "solution": "Two automated workflows were built. The first watches every new student for their first seven days and sends escalating login reminders if they have not started. The second runs on a schedule for every active student, reads their real course completion percentage, updates their CRM tag and sends the email that matches where they are in the course.",
+    "howItWorks": [
+      "Pull the list of active course students from Airtable",
+      "Read each student's completion percentage from the course platform",
+      "Work out which progress bracket they are in and whether it has changed",
+      "Swap the old progress tag for the new one in GoHighLevel and write the bracket back to Airtable",
+      "Send the matching email: milestone, weekly nudge, no-login reminder or graduation",
+      "Alert the internal team if a new student still has not logged in after seven days",
+      "Tag students who reach 100% as graduates and stop further weekly emails"
+    ],
+    "tools": [
+      "n8n",
+      "GoHighLevel",
+      "Airtable"
+    ],
+    "phases": {
+      "diagnose": "Mapped how students move through the course and where silent drop-off was happening.",
+      "design": "Designed the first-week reminder sequence, progress brackets, tags and email templates across two CRM sub-accounts.",
+      "deploy": "Built the no-login drip workflow and the scheduled completion sync, replacing mocked progress data with real course data.",
+      "execute": "Ran the full sync end-to-end on a live student record, verified every branch, then handed over with a walkthrough video."
+    },
+    "outcomes": [
+      "Full completion sync verified end-to-end on a live student record",
+      "Students are automatically tagged and emailed based on their real course progress",
+      "Course graduates are tagged automatically and removed from weekly reminder emails",
+      "Internal team is alerted automatically when a new student has not logged in after seven days"
+    ],
+    "durationWeeks": 3,
+    "complexity": "Medium",
+    "lessons": [
+      "Course platforms often do not expose progress through a simple API; check early and plan for a scrape or alternative data path",
+      "Build with mocked data first so the workflow logic can be tested while the real data source is being solved",
+      "When data and messaging live in different CRM sub-accounts, decide up front which account owns each step"
+    ]
+  },
+  {
+    "id": "CS-44",
+    "title": "Automatic Lead Routing into Booking Specialists' Tracking Sheets",
+    "industry": "Healthcare & Medical",
+    "businessType": "Patient-acquisition company serving several medical practices",
+    "businessDescription": "A company that generates consultation requests for medical practices and has booking specialists follow up with each new lead.",
+    "bucket": "Sales",
+    "problem": "Booking specialists copied every new consultation request from the CRM into their own Google Sheets tracker by hand each day. With dozens of new leads a week across several practices, this was repetitive data entry that delayed follow-up.",
+    "solution": "A Make.com scenario now writes each new consultation request into the right specialist's tracking sheet automatically, newest first. Routing is driven by CRM tags and a master sheet that maps practices to specialists.",
+    "howItWorks": [
+      "A new consultation request is tagged in GoHighLevel",
+      "Make.com picks up the tagged contact",
+      "A master sheet decides which specialist and tracking sheet the lead belongs to",
+      "Data is cleaned and normalised, then inserted at the top of the tracking sheet",
+      "Errors are caught and the new rows are monitored for duplicates"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Make.com",
+      "Google Sheets"
+    ],
+    "phases": {
+      "diagnose": "Audited CRM tags, sub-accounts, sample tracking sheets and the list of practices and specialists.",
+      "design": "Specified the master sheet, tracking-sheet layout, write logic and exception handling.",
+      "deploy": "Provisioned the sheets, built the trigger, routing, normalisation and error handling, and tested internally.",
+      "execute": "Ran in parallel with the manual process, completed user acceptance testing, delivered handover documents and tutorial videos, and monitored for duplicates."
+    },
+    "outcomes": [
+      "Manual daily data entry of new leads removed",
+      "Client confirmed the automation was stable and moved it to maintenance"
+    ],
+    "durationWeeks": 5,
+    "complexity": "Low",
+    "lessons": [
+      "The schedule depends on the client supplying CRM tags promptly; each day of delay pushes delivery",
+      "Users can add their own tabs to an automated sheet as long as the automation's tab stays first (leftmost)",
+      "Record short tutorial videos and hand them over as files the client can keep"
+    ]
+  },
+  {
+    "id": "CS-45",
+    "title": "Outbound Revenue Engine: Lead Routing, Enrichment & Nurture",
+    "industry": "Professional Services",
+    "businessType": "AI and go-to-market services firm running outbound sales",
+    "businessDescription": "A firm that runs outbound email-led sales to win business clients.",
+    "bucket": "Sales",
+    "problem": "Positive replies from cold email campaigns had to be moved into the CRM, researched, scored and followed up by hand. The enrichment process used several tools and steps, adding cost and complexity.",
+    "solution": "An orchestration layer that picks up qualified leads from Instantly by webhook, sends them through n8n into HubSpot, enriches them natively with HubSpot Breeze Intelligence, and then scores, routes and nurtures them automatically inside HubSpot.",
+    "howItWorks": [
+      "Instantly runs the email campaigns and AI reply handling",
+      "A qualified reply fires a webhook to n8n",
+      "n8n creates or updates the contact in HubSpot",
+      "HubSpot Breeze Intelligence enriches the contact",
+      "HubSpot scores the lead, routes it to the right owner and starts nurture sequences"
+    ],
+    "tools": [
+      "Instantly",
+      "n8n",
+      "HubSpot",
+      "HubSpot Breeze Intelligence"
+    ],
+    "phases": {
+      "diagnose": "Mapped how replies moved from the email platform into sales follow-up.",
+      "design": "Designed the webhook hand-off, enrichment, scoring and routing rules.",
+      "deploy": "Built the n8n workflows and HubSpot properties, scoring and sequences.",
+      "execute": "Ran live leads through the engine and tuned scoring and routing."
+    },
+    "outcomes": [
+      "Removed a separate paid enrichment tool by using the CRM's built-in enrichment, lowering monthly tooling cost",
+      "Enrichment simplified from three hops to one"
+    ],
+    "durationWeeks": 5,
+    "complexity": "High",
+    "lessons": [
+      "Check whether the CRM's native enrichment is good enough before adding another paid tool; fewer hops means fewer failures"
+    ]
+  },
+  {
+    "id": "CS-46",
+    "title": "Self-Service Admin, Promo Tracking, AI Learning Loop and Audit Trail",
+    "industry": "Software & SaaS",
+    "businessType": "Marketing agency running a subscription AI advisor product for its clients",
+    "businessDescription": "An agency that offers its clients a paid AI chat advisor with subscription tiers and promo codes.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Admins needed developer help for everyday tasks such as changing plans, resetting passwords and assigning roles. Promo-code flags could be wiped by payment webhooks, AI answers had no review process, and there was no record of who changed what.",
+    "solution": "Four features were shipped in three four-day waves: self-service user management with a live CRM data link, a promo-code tracking dashboard with protected promo flags, a review-and-approve UI for the AI learning loop, and a system-wide audit trail with a viewer.",
+    "howItWorks": [
+      "Wave 1: admins change subscription tiers, reset passwords and assign roles; each client's GoHighLevel account is linked by token to show live leads, pipeline and close rate",
+      "Wave 2: a promo dashboard shows slot counters and tagged users, allows manual tag/untag, and protects promo flags from being overwritten by Stripe webhooks",
+      "Wave 3: admins review, approve or reject AI-suggested answers, and every system action is logged to an audit trail with a viewer",
+      "Each wave runs its own short diagnose, design, build and QA cycle"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Stripe",
+      "Supabase"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the outstanding feature requests and the existing endpoints that could be reused.",
+      "design": "Split the work into three waves so new features reached admins every four days.",
+      "deploy": "Built self-service controls, the promo dashboard, the learning-loop UI and audit logging.",
+      "execute": "Ran quality checks on all features, shared walkthrough videos and got client approval."
+    },
+    "outcomes": [
+      "Client reviewed and approved all new features",
+      "All features passed final quality checks",
+      "Estimated extra running cost of about $0 to $5 per month"
+    ],
+    "durationWeeks": 5,
+    "complexity": "Medium",
+    "lessons": [
+      "Shipping in short waves gets working features to users sooner",
+      "Payment-provider webhooks can overwrite custom flags; protect them explicitly",
+      "Reuse existing backend endpoints where possible instead of changing the schema"
+    ]
+  },
+  {
+    "id": "CS-47",
+    "title": "Centralised Client Reporting Dashboard with On-Demand AI Reports",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Sales and marketing agency running monthly performance reviews for many clients",
+    "businessDescription": "An agency that manages paid ads, SEO and local listings for clients and presents results to each client in a monthly review meeting.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "Every monthly client report was assembled by hand from three to six different tools. The account lead ran many of these review meetings each week, so preparation time, not the meeting itself, was the bottleneck.",
+    "solution": "Each reporting source was connected by API to automated ingestion workflows that feed one structured database as the single source of truth. An MCP connection lets Claude generate the client report or slide deck on demand from that database, in the same format clients already see.",
+    "howItWorks": [
+      "Connect each data source (ad platform, SEO tool, call tracking, project management, Google Business Profile) by API",
+      "n8n workflows pull metrics on a schedule and write them into one structured database",
+      "A dashboard shows every client's metrics in one place",
+      "An MCP connector exposes the database to Claude",
+      "The account lead asks Claude for a client report or slide deck and gets it generated from live data"
+    ],
+    "tools": [
+      "n8n",
+      "Google Ads",
+      "SEMrush",
+      "ClickUp",
+      "WhatConverts",
+      "Google Business Profile API",
+      "Claude",
+      "MCP",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Mapped the existing manual report-building process and every tool the numbers came from.",
+      "design": "Designed a single database schema and ingestion flow per source, keeping the existing client-facing report format unchanged.",
+      "deploy": "Built the n8n ingestion workflows, the database, the dashboard and the Claude MCP connector.",
+      "execute": "Had the account lead validate the data connections, gathered feedback for a second phase, and completed security hardening."
+    },
+    "outcomes": [
+      "Dashboard connections confirmed correct by the report owner",
+      "Client reports and slide decks can be requested from one source instead of stitched together from several tools"
+    ],
+    "durationWeeks": 8,
+    "complexity": "High",
+    "lessons": [
+      "Google Business Profile API access needs a separate application to Google that can be rejected and take a week or more; plan for it early",
+      "After a hosting-provider security incident, rotate every API key and token, and have the client revoke the old ones before issuing new ones",
+      "Keep the client-facing output identical to what they had; the goal is to remove prep work, not change the report"
+    ]
+  },
+  {
+    "id": "CS-48",
+    "title": "Automated Prospect Audit and Growth Roadmap Generator",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving roofing and home-service contractors",
+    "businessDescription": "Sells digital marketing and lead generation services to roofing and construction companies.",
+    "bucket": "Sales",
+    "problem": "Before sales calls the agency showed prospects flat PDF slides about their online presence. Building a personalised audit for each prospect took time, so it could not be done at volume for an outbound list.",
+    "solution": "A report generator builds an interactive audit page for any prospect from just their business name, website and target cities. It pulls Google Business Profile, site speed, website authority, search rankings and local competitor data, then an AI model writes the findings and a short growth roadmap. Reports can be run in batches from a prospect list or requested one at a time from Slack, and the report data is also handed off in a set format to a separate outreach team for teaser emails.",
+    "howItWorks": [
+      "Enter a prospect's business name, website and target cities (or load a batch list)",
+      "Pull Google Business Profile and local competitor data from Google Places",
+      "Pull site speed from PageSpeed Insights and rankings and authority from Semrush",
+      "AI writes the competitive findings and a short roadmap",
+      "Publish a private interactive report link for the sales call",
+      "Export the report data in an agreed format for outreach teasers"
+    ],
+    "tools": [
+      "Semrush",
+      "Google Places API",
+      "Google PageSpeed Insights",
+      "OpenRouter",
+      "Claude",
+      "Perplexity",
+      "Slack",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Reviewed example reports the client liked, agreed the data points to collect and the hand-off format for the outreach team.",
+      "design": "Designed the report layout around competitive analysis and a closing roadmap, and the batch and single-request flows.",
+      "deploy": "Built the generator as its own service with its own database and connected Semrush and the AI model.",
+      "execute": "Run test reports on sample prospects, then process the prospect list in batches."
+    },
+    "outcomes": [
+      "Report generator built and running in its own isolated service",
+      "Search data source connected and tested live, with far more API capacity than the planned monthly volume"
+    ],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "Google blocks automated search-result scraping from cloud hosting, so rely on official local-results APIs for competitor comparisons",
+      "Some SEO tools only expose AI-visibility tracking on enterprise plans; AI Overview data from keyword APIs plus a few AI-assistant queries (about $0.04 per report) can cover it",
+      "Give each automation its own AI API key and spend limit so it doesn't share a daily cap with other bots",
+      "Get the client's Google Cloud project with billing and the needed APIs enabled early; it is a common blocker"
+    ]
+  },
+  {
+    "id": "CS-49",
+    "title": "Reusable Story-Style Sales Page Template",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Marketing agency running several brands",
+    "businessDescription": "A sales and marketing company that runs outbound marketing for several of its own brands.",
+    "bucket": "Marketing",
+    "problem": "The agency liked a scene-by-scene event page format that reads like a guided pitch, but building one page per brand from scratch would be slow and inconsistent.",
+    "solution": "A reusable scene template and a simple content brief were built so each new brand or campaign becomes a content swap: fill in the brief, add photos and proof points, review and publish. Pages tell a story one idea per screen with strong photos, a few hard numbers and one clear call to action.",
+    "howItWorks": [
+      "Fill in a content brief for the brand or campaign",
+      "Add photos, logos and proof points",
+      "Template renders a scene-by-scene page with slide transitions and text animations",
+      "Page stays in draft for review",
+      "Publish on the brand's own subdomain after sign-off"
+    ],
+    "tools": [
+      "Railway",
+      "Calendly"
+    ],
+    "phases": {
+      "diagnose": "Broke down the reference page into its scenes and what made it work.",
+      "design": "Built the scene template and content brief, then drafted pages for three brands.",
+      "deploy": "Connect each page to the brand's own subdomain.",
+      "execute": "Add final assets and publish after sign-off."
+    },
+    "outcomes": [
+      "Draft pages built for three brands from one template",
+      "Pages connected to brand subdomains and kept in draft until sign-off"
+    ],
+    "durationWeeks": 5,
+    "complexity": "Medium",
+    "lessons": [
+      "Show partner logos in grey with colour on hover so every partner looks equal",
+      "Collect photos, logo files, photo credits and the final offer wording early; asset gaps are the main delay",
+      "Check that hero photos aren't cropped on full-screen layouts"
+    ]
+  },
+  {
+    "id": "CS-50",
+    "title": "Automated Monthly Client Reporting from the CRM",
+    "industry": "Healthcare & Medical",
+    "businessType": "Patient-acquisition company serving several medical practices",
+    "businessDescription": "A company that runs lead generation and call handling for medical practices, each on its own CRM sub-account, and reports results to each practice monthly.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "Monthly client reports were built through a manual, multi-step process: exporting contacts, removing duplicates, filling in sheets and emailing each client. It was slow and inconsistent.",
+    "solution": "A Make.com scenario pulls contact data from GoHighLevel by API, removes duplicates, fills a new monthly tab in each client's Google Sheet and emails the report on a set schedule. Failures are logged and trigger an email alert. Later work added call transcription, with long calls automatically tagged for manual review.",
+    "howItWorks": [
+      "On schedule, Make.com pulls each sub-account's contacts from the GoHighLevel API",
+      "Contacts are deduplicated",
+      "A new monthly tab is created and filled in the client's Google Sheet",
+      "The report is emailed to the client automatically",
+      "Errors are logged and sent as email alerts",
+      "Call recordings are transcribed; calls too long for the transcription service are tagged for manual review"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Make.com",
+      "Google Sheets",
+      "Gmail"
+    ],
+    "phases": {
+      "diagnose": "Mapped the manual reporting steps and the data available through the CRM API.",
+      "design": "Designed the sheet layout, deduplication rules, schedule and alerting.",
+      "deploy": "Built and tested the full Make.com scenario end to end.",
+      "execute": "Validated sample reports with the client, added call-transcription handling, handed over documentation and tutorial videos, and monitored all sub-accounts."
+    },
+    "outcomes": [
+      "End-to-end reporting scenario built and tested",
+      "Client confirmed call transcription and client reporting were stable and moved them to maintenance",
+      "Long calls are now tagged automatically for manual review and can be filtered in the CRM"
+    ],
+    "durationWeeks": 21,
+    "complexity": "Medium",
+    "lessons": [
+      "Transcription services have file-size limits (here 25 MB); long recordings fail silently unless you detect them and route them to manual review",
+      "Pilot a new rule on one sub-account before rolling it out to all",
+      "Agree a monitoring period before making further changes to a stable automation"
+    ]
+  },
+  {
+    "id": "CS-51",
+    "title": "Failed Payment Voicemail Drop",
+    "industry": "Church & Faith-Based",
+    "businessType": "Church marketing agency with recurring-billing clients",
+    "businessDescription": "A marketing agency for churches that bills its clients on a recurring basis.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "When a client's payment failed, the team needed a quick, consistent way to reach them so the issue got fixed.",
+    "solution": "A CRM automation was set up to send a voicemail message to the client automatically whenever their payment fails.",
+    "howItWorks": [
+      "A failed payment triggers the automation in the CRM",
+      "The system drops a pre-recorded voicemail to the client"
+    ],
+    "tools": [
+      "GoHighLevel"
+    ],
+    "phases": {
+      "diagnose": "Identified failed payments as a moment that needed an immediate, consistent follow-up.",
+      "design": "Planned the trigger and the voicemail message.",
+      "deploy": "Built the voicemail automation in the CRM.",
+      "execute": "Turned the automation on for live failed-payment events."
+    },
+    "outcomes": [],
+    "durationWeeks": 1,
+    "complexity": "Low",
+    "lessons": []
+  },
+  {
+    "id": "CS-52",
+    "title": "SMS Compliance (A2P) Status Monitor & Airtable Sync",
+    "industry": "Church & Faith-Based",
+    "businessType": "Church marketing agency running CRM sub-accounts for church clients",
+    "businessDescription": "A marketing agency that gives church clients their own CRM sub-account for marketing, including SMS.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Every client needs A2P registration before they can send text messages, but there was no automated way to see where each client stood. Someone had to check each sub-account by hand and then update the tracking base manually.",
+    "solution": "A weekly n8n workflow loops through every active client, pulls the SMS registration status from their GoHighLevel sub-account through the API, maps it to the right Airtable value and updates the record. If the status is unclear or missing, the field is left alone and the client is flagged for manual review.",
+    "howItWorks": [
+      "Run weekly and pull the list of active clients enrolled for monitoring",
+      "Call the GoHighLevel API for each client's sub-account to read the phone and registration status",
+      "Map the returned status to the matching Airtable dropdown value",
+      "Update the Airtable record",
+      "Leave the field untouched and flag the client for manual review when the status is ambiguous"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "n8n",
+      "Airtable"
+    ],
+    "phases": {
+      "diagnose": "Mapped the manual process for checking SMS registration status across client sub-accounts.",
+      "design": "Designed the status mapping to Airtable values and the rule for flagging unclear results.",
+      "deploy": "Built the n8n workflow, confirmed it pulled live data and correctly updated a test record.",
+      "execute": "Completed QA and handed over with a walkthrough video."
+    },
+    "outcomes": [
+      "Weekly registration status check across all active clients now runs automatically",
+      "Workflow confirmed reading from the CRM, routing correctly and updating Airtable on a test record",
+      "Unclear statuses are flagged for review instead of being guessed"
+    ],
+    "durationWeeks": 2,
+    "complexity": "Low",
+    "lessons": [
+      "The CRM API only exposes a coarse registration signal, not full brand and campaign status; set expectations and design a manual-review fallback",
+      "Enrolling clients into monitoring by tag can start as a manual step and be automated later through onboarding"
+    ]
+  },
+  {
+    "id": "CS-53",
+    "title": "Personalised Cold Email Outreach Automation",
+    "industry": "Professional Services",
+    "businessType": "AI and go-to-market services firm",
+    "businessDescription": "A firm that runs outbound go-to-market and AI services for business clients.",
+    "bucket": "Sales",
+    "problem": "Turning a raw lead list into personalised cold emails took a lot of manual research per contact. Bad email addresses also wasted enrichment credits and hurt deliverability.",
+    "solution": "An n8n pipeline that takes a lead list from Google Sheets, verifies each email, enriches the contact, scrapes their LinkedIn profile for recent activity and uses OpenAI to write a personalised opening line. Finished leads are pushed into an Instantly campaign with custom variables filled in and ready to send.",
+    "howItWorks": [
+      "Lead list is added to Google Sheets",
+      "Each email address is verified with MillionVerifier; invalid ones are dropped",
+      "Valid contacts are enriched with Apollo.io",
+      "Their LinkedIn profile and recent posts are scraped with Apify",
+      "OpenAI writes a personalised first line from that context",
+      "The lead is pushed into an Instantly campaign with custom variables populated"
+    ],
+    "tools": [
+      "n8n",
+      "Google Sheets",
+      "MillionVerifier",
+      "Apollo.io",
+      "Apify",
+      "OpenAI",
+      "Instantly",
+      "Slack"
+    ],
+    "phases": {
+      "diagnose": "Mapped the manual steps between having a lead list and sending a first email.",
+      "design": "Designed the verify, enrich, scrape, write and push pipeline.",
+      "deploy": "Built the workflow in n8n and connected each service by API.",
+      "execute": "Tested with real leads and fixed scraping reliability issues."
+    },
+    "outcomes": [
+      "AI now writes well-structured, personalised emails based on each lead's profile",
+      "Invalid emails are filtered out before any enrichment credits are spent"
+    ],
+    "durationWeeks": 3,
+    "complexity": "Medium",
+    "lessons": [
+      "Verify emails before enrichment so you never pay to enrich a bad address",
+      "Some LinkedIn scraping actors are unreliable or need login cookies; test several and have a fallback",
+      "Check that every paid API (scraper, AI model) has credits and approved permissions before testing"
+    ]
+  },
+  {
+    "id": "CS-54",
+    "title": "AI Monthly SEO Reports & Blog Drafting Automation",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "SEO agency serving local service businesses",
+    "businessDescription": "An agency that provides SEO, monthly reporting and blog content for local service businesses.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "Monthly client SEO reports were built fully by hand, with logins to several tools and lots of copy-paste and formatting. Blog posts were also written one by one using a chat assistant, which was slow and hard to keep consistent.",
+    "solution": "Two n8n workflows were built. The first pulls data from search, analytics, CRM and project tools on a schedule, has Claude write a structured five-section SEO report per client, and sends it to the account manager in Slack for review. The second pulls each client's services, keywords, brand voice and internal links from a Google Sheet, rotates to the next service topic, has Claude draft a long-form SEO blog and sends it to the SEO team in Slack with approve, edit or reject options.",
+    "howItWorks": [
+      "Reports: on a schedule, pull data from Google Search Console, Google Analytics 4, GoHighLevel and ClickUp",
+      "Reports: Claude writes a five-section SEO report per client and posts it to Slack for account manager approval",
+      "Blogs: read each client's services, keywords, brand voice and internal links from a Google Sheet",
+      "Blogs: rotate to the next service topic and have Claude draft a 2,000+ word SEO blog post",
+      "Blogs: send the draft to Slack with approve, edit or reject buttons and log it to a tracking sheet",
+      "Publishing to WordPress stays with a human for now"
+    ],
+    "tools": [
+      "n8n",
+      "Claude",
+      "Google Search Console",
+      "Google Analytics 4",
+      "GoHighLevel",
+      "ClickUp",
+      "Google Sheets",
+      "Slack",
+      "WordPress"
+    ],
+    "phases": {
+      "diagnose": "Documented the manual reporting and blog writing processes and picked pilot clients.",
+      "design": "Designed the report structure, the client config sheet and the Slack approval flow.",
+      "deploy": "Built both workflows and connected the data sources, Claude and Slack.",
+      "execute": "Ran the workflows for pilot clients with human review before anything reached a client."
+    },
+    "outcomes": [
+      "Monthly SEO report drafts generated in under five minutes per client",
+      "Blog drafts delivered to the team in Slack with a one-click approve, edit or reject flow",
+      "Both workflows fully built"
+    ],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "Keep a human approval step before AI-written reports or blogs go to clients",
+      "Store each client's brand voice, keywords and links in one config sheet so the AI output stays on-brand",
+      "Plug into the team's existing tracking sheet instead of creating a new one"
+    ]
+  },
+  {
+    "id": "CS-55",
+    "title": "AI SMS Database Reactivation Campaign",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving home-service contractors",
+    "businessDescription": "An agency that provides SEO and digital marketing for home-service contractors.",
+    "bucket": "Sales",
+    "problem": "The agency had a large database of past leads that never converted and were sitting dormant in the CRM. Nobody had time to work through them manually, so that pipeline value was being wasted.",
+    "solution": "An AI-powered SMS reactivation campaign built inside the agency's existing GoHighLevel account. Each dormant contact gets a personalised text offering a free AI visibility report as a reason to book a discovery call; once they reply, CloseBot handles the whole conversation, including objections and calendar booking.",
+    "howItWorks": [
+      "Clean up the CRM: remove duplicates, bad data and conflicting tags",
+      "Build a smart list of dormant, unconverted leads that are safe to contact",
+      "Send personalised SMS in batches offering a free report",
+      "CloseBot picks up replies, handles objections and qualifies the lead",
+      "Qualified leads are booked straight onto the sales calendar"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "CloseBot"
+    ],
+    "phases": {
+      "diagnose": "Audited the CRM to see which old leads existed and what state the data was in.",
+      "design": "Designed the offer, SMS copy and the CloseBot conversation and booking flow.",
+      "deploy": "Cleaned the CRM, built the smart list and set up the SMS and AI booking workflows.",
+      "execute": "Launched the first batch of texts and monitored replies and bookings."
+    },
+    "outcomes": [
+      "CRM database clean-up completed and a targeted reactivation smart list built and approved",
+      "Reactivation runs at no additional ad spend, using contacts the business already owned"
+    ],
+    "durationWeeks": 6,
+    "complexity": "Medium",
+    "lessons": [
+      "Clean the CRM before a reactivation campaign; messy tags and duplicates will break targeting",
+      "Document the rules used to build the smart list so the client can review exactly who will be contacted",
+      "When several AI bots share one CRM, overlapping tags can trigger the wrong bot; give each bot its own clean tag set"
+    ]
+  },
+  {
+    "id": "CS-56",
+    "title": "AI Helpdesk with Knowledge Base and Ticketing",
+    "industry": "Software & SaaS",
+    "businessType": "Software company providing a CRM for roofing contractors",
+    "businessDescription": "Builds and sells a job-management CRM and supports its users through an in-app helpdesk.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "User support ran through a paid third-party helpdesk tool separate from the product. The company wanted support handled inside its own CRM and to stop paying for the external tool.",
+    "solution": "The CRM's existing AI assistant was extended into a helpdesk. It answers how-to questions from a company-managed knowledge base with article citations, switches into support mode when it detects a bug report, frustration or a request for a person, and then emails a ticket to the support inbox and logs it. An internal admin page lets the team manage articles and resolve or reopen tickets.",
+    "howItWorks": [
+      "User asks a how-to question in the assistant panel",
+      "Assistant searches the knowledge base and answers with article citations",
+      "If it detects a bug, frustration or a request for a human, it offers to open a ticket",
+      "Ticket is emailed to the support inbox with a conversation excerpt and logged",
+      "Support staff manage articles and Open/Resolved tickets on an admin page"
+    ],
+    "tools": [
+      "Laravel",
+      "OpenRouter",
+      "Kimi",
+      "Langfuse",
+      "Redis",
+      "Intercom (replaced)"
+    ],
+    "phases": {
+      "diagnose": "Audited existing help content, captured the support workflow and checked mail delivery.",
+      "design": "Designed the support-mode flow, knowledge base data model, ticket email and admin page.",
+      "deploy": "Built knowledge base storage and search, support-mode detection, ticket emails, the admin page and loaded seed articles.",
+      "execute": "Tested trigger phrases and answer accuracy, ran user testing and handed over for cutover."
+    },
+    "outcomes": [
+      "End-to-end support ticket creation tested successfully",
+      "Helpdesk handed to the client for testing and the project completed",
+      "No new recurring cost, with savings once the external helpdesk tool is retired"
+    ],
+    "durationWeeks": 7,
+    "complexity": "Medium",
+    "lessons": [
+      "Support-mode triggers can misfire when users vent about their work rather than the software; offer a ticket rather than opening one automatically, and test against a set of 50+ phrasings",
+      "Confirm the client's mail provider and sending domain early so ticket emails are delivered",
+      "Run a gap analysis on the knowledge base; the AI is only as good as the articles it can cite"
+    ]
+  },
+  {
+    "id": "CS-57",
+    "title": "Agency Operations Command Centre with Traffic-Light Account Health",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency managing paid search, local ads, listings and email for many clients",
+    "businessDescription": "An agency that runs Google Ads, Local Services Ads, Google Business Profile and email marketing for a portfolio of local-business clients.",
+    "bucket": "Customer Experience & Retention",
+    "problem": "Account managers monitored client health manually and reactively. Problems such as a drop in leads or a spike in ad cost could run for weeks before anyone noticed, often only when the monthly report went out.",
+    "solution": "An always-on internal dashboard scores every client on every service as Green, Yellow or Red, recalculated daily from live API data. When a metric crosses a set threshold, the system raises an alert straight away so the team can act before the client notices.",
+    "howItWorks": [
+      "Connect each service's data source by API (Google Ads, Local Services Ads, Google Analytics, Search Console, email marketing, call recordings)",
+      "Store daily metrics in a time-series database",
+      "Recalculate a Green / Yellow / Red status per client per service each day against defined thresholds",
+      "Surface alerts on breaches, such as a lead drop, a cost-per-acquisition spike or an email open-rate collapse",
+      "Show integration status and let staff test each connection from the dashboard",
+      "Allow a client to be excluded from a single metric without being marked inactive everywhere"
+    ],
+    "tools": [
+      "Next.js",
+      "Node.js",
+      "Fastify",
+      "Supabase",
+      "PostgreSQL",
+      "TimescaleDB",
+      "Google Ads API",
+      "Local Services Ads",
+      "Google Analytics 4",
+      "Google Search Console",
+      "ActiveCampaign",
+      "GitHub"
+    ],
+    "phases": {
+      "diagnose": "Reviewed how account managers monitored clients and which metrics signal trouble for each service line.",
+      "design": "Defined the traffic-light thresholds, data model and alerting rules per service.",
+      "deploy": "Built the data connectors, time-series database, scoring engine and dashboard.",
+      "execute": "Fixed data-accuracy issues the client found, backfilled history, moved the code to the client's own GitHub, and delivered handover documentation and an audit report."
+    },
+    "outcomes": [
+      "All requested data sources except one were integrated into the dashboard",
+      "Client health is recalculated daily from live data instead of being checked by hand"
+    ],
+    "durationWeeks": 24,
+    "complexity": "High",
+    "lessons": [
+      "Google Business Profile API access depends on the client's own application to Google; it can hold up that part of the build for months",
+      "Third-party connections (ad platforms, email tools, analytics) disconnect over time; build a connection-status view with a test button",
+      "Add a backup sign-in method for analytics sources to improve data coverage",
+      "Allow per-client, per-metric exclusions so outliers don't distort averages"
+    ]
+  },
+  {
+    "id": "CS-58",
+    "title": "Admin Reporting Dashboards for an AI Subscription App",
+    "industry": "Software & SaaS",
+    "businessType": "Marketing agency running a subscription AI advisor product for its clients",
+    "businessDescription": "An agency that offers its clients a paid AI chat advisor and needed visibility into how customers use it.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "The app was already collecting answer feedback, pricing events and usage data, but nobody could see it. Admins had no view of satisfaction, onboarding drop-off, engagement trends or which customers needed outreach.",
+    "solution": "Four admin dashboard reports were built on top of the existing database, with no new tables or infrastructure: AI answer satisfaction, pricing onboarding funnel, engagement and chat-volume trends, and an at-risk / needs-outreach list.",
+    "howItWorks": [
+      "Audit the data already being captured and the test accounts",
+      "Write query and view specs for each report",
+      "Build each report as a database view on the existing schema",
+      "Surface the reports in the admin dashboard",
+      "QA every report and get sign-off from the product and support owners"
+    ],
+    "tools": [
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Supabase"
+    ],
+    "phases": {
+      "diagnose": "Reviewed stakeholder requirements and audited the existing data and test accounts.",
+      "design": "Specified the queries and views for the four reports.",
+      "deploy": "Built the satisfaction, pricing funnel, engagement and at-risk report views.",
+      "execute": "Ran QA on all four reports and delivered documentation and a video walkthrough for sign-off."
+    },
+    "outcomes": [
+      "Four admin reports delivered on existing data with no new infrastructure",
+      "Quality testing on all four reports completed and approved"
+    ],
+    "durationWeeks": 6,
+    "complexity": "Low",
+    "lessons": [
+      "Check for data you are already collecting before building new tracking",
+      "A report is only as good as its source: a feature-adoption report was deferred because the usage counters were never actually incremented"
+    ]
+  },
+  {
+    "id": "CS-59",
+    "title": "Secure Multi-Tenant Rebuild of an AI Advisor App",
+    "industry": "Software & SaaS",
+    "businessType": "Marketing agency running a subscription AI advisor product for its clients",
+    "businessDescription": "An agency that offers its clients a paid, subscription-based AI chat advisor alongside its advertising services.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "The AI advisor stored users in a flat file, which was insecure and could not keep each customer's data separate. The AI also gave answers that were not always grounded, and admins had no way to monitor use or see an audit trail.",
+    "solution": "The product was moved onto a PostgreSQL database on Supabase with proper multi-tenancy and JWT authentication. AI guardrails were tightened to reduce made-up answers, a user feedback loop was added, and an admin dashboard was built for monitoring and audit.",
+    "howItWorks": [
+      "Replace file-based user storage with a PostgreSQL database",
+      "Enforce tenant separation so each customer only sees their own data",
+      "Authenticate users with JWT and hashed passwords",
+      "Wrap the Claude model in tighter guardrails to reduce hallucinations",
+      "Capture user feedback on answers",
+      "Give admins a dashboard for monitoring and audit trails"
+    ],
+    "tools": [
+      "Node.js",
+      "Express",
+      "Claude",
+      "Supabase",
+      "PostgreSQL",
+      "JWT",
+      "Stripe",
+      "SendGrid",
+      "Cloudflare",
+      "Railway"
+    ],
+    "phases": {
+      "diagnose": "Audited the existing architecture, security gaps and the AI's answer quality.",
+      "design": "Designed the database schema, multi-tenant model, authentication and guardrails.",
+      "deploy": "Built the database layer and business-logic services and shipped a new deployment.",
+      "execute": "Ran a final security review, handed the code and deployment over to the client's own team, and wrote up audit findings."
+    },
+    "outcomes": [
+      "Database layer and core business-logic services implemented",
+      "New deployment running on the database layer"
+    ],
+    "durationWeeks": 13,
+    "complexity": "High",
+    "lessons": [
+      "Lock scope early; a stream of additional requests was the main risk",
+      "After handover, have the client rotate all service keys once your access is removed",
+      "Include a short walkthrough on reconnecting the code repository to the client's own deployment pipeline"
+    ]
+  },
+  {
+    "id": "CS-60",
+    "title": "CRM Agency Account Build with Partner Intake & Client Onboarding",
+    "industry": "Professional Services",
+    "businessType": "AI and go-to-market services firm delivering builds for an agency partner and its own direct clients",
+    "businessDescription": "A firm that builds AI apps, CRMs and go-to-market systems for partner agencies and direct clients.",
+    "bucket": "Fulfillment & Operations",
+    "problem": "The business was running on a sub-account inside someone else's GoHighLevel agency, so it could not create sub-accounts for its own clients. Build requests from its agency partner and onboarding for direct clients were handled ad hoc and manually.",
+    "solution": "Moved everything into a new, business-owned GoHighLevel agency account and built two structured delivery systems. Partner clients submit build requests through an intake form that creates a tracked opportunity, and direct clients go through an automated onboarding flow with forms, emails, calendar booking and internal notifications.",
+    "howItWorks": [
+      "Migrate templates, workflows and data from the old sub-account into the new agency account",
+      "Partner intake form: submission creates a contact and an opportunity and notifies the team",
+      "Partner delivery pipeline tracks each build: Submitted, In Build, Review, Delivered",
+      "Direct client intake form feeds a multi-stage client pipeline",
+      "Automated onboarding workflows send templated emails, collect assets and book calls on a native calendar",
+      "Internal notifications go to the team (including Slack) at key steps"
+    ],
+    "tools": [
+      "GoHighLevel",
+      "Slack"
+    ],
+    "phases": {
+      "diagnose": "Confirmed why the sub-account setup was blocking growth and what had to be migrated.",
+      "design": "Designed the partner intake process, direct client pipeline, forms and onboarding sequence.",
+      "deploy": "Built the agency account, snapshot, forms, pipelines, calendar, email templates and workflows.",
+      "execute": "Tested end to end, connected the domain and refined forms and workflows with the client."
+    },
+    "outcomes": [
+      "Partner sub-account, intake form, delivery pipeline and intake workflow all live",
+      "Direct client pipeline, intake form, native booking calendar (replacing a separate scheduling tool) and email templates built",
+      "Seven automated onboarding workflows live"
+    ],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "Connect a domain or subdomain to the CRM early; forms, thank-you pages and redirects cannot be published without it",
+      "Files uploaded through CRM forms (logos, PDFs) may not come through in email notifications, so set the expectation that they are viewed inside the CRM",
+      "Get a recorded walkthrough of the client's current onboarding before building, and agree one decision-maker for sign-off",
+      "Form builders have styling limits; agree simple branding (colours, logo) up front"
+    ]
+  },
+  {
+    "id": "CS-61",
+    "title": "Automated Video Ad Factory for Equipment Showcases",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Advertising agency serving land-clearing and forestry-mulching contractors",
+    "businessDescription": "An agency that runs paid social and display ads for heavy-equipment service contractors.",
+    "bucket": "Marketing",
+    "problem": "Producing branded equipment showcase videos for ad campaigns was slow and manual, which limited how many ads could be made and tested.",
+    "solution": "An AI-driven pipeline produces branded, ad-ready equipment showcase videos on demand from client footage and equipment data. It writes scripts with Claude, creates voiceovers with ElevenLabs, renders with Creatomate and is orchestrated in Make.com, with Airtable tracking each video's status.",
+    "howItWorks": [
+      "Client footage and equipment details are organised in Google Drive",
+      "Make.com picks up a new request and gathers the assets, adding stock footage from Pexels where needed",
+      "Claude writes the video script",
+      "ElevenLabs generates the voiceover",
+      "Creatomate renders the branded video in ad-ready formats",
+      "Airtable tracks each video through review and approval"
+    ],
+    "tools": [
+      "Make.com",
+      "Claude",
+      "ElevenLabs",
+      "Creatomate",
+      "Google Drive",
+      "Pexels API",
+      "Airtable"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the client's footage, equipment range and ad channels.",
+      "design": "Designed the scripting, voiceover, rendering and tracking flow.",
+      "deploy": "Built the full Make.com scenario and ran it end to end.",
+      "execute": "Generated videos for client review, then reshaped the next phase into short, high-volume before-and-after ads."
+    },
+    "outcomes": [
+      "Full pipeline built and running end to end, generating showcase videos automatically for review"
+    ],
+    "durationWeeks": 13,
+    "complexity": "Medium",
+    "lessons": [
+      "Ask the client to organise footage by equipment, with clear equipment names, before building",
+      "Keep status-tracking fields simple; overlapping status fields slowed handover",
+      "Fully automatic retries may need a paid tier of the tracking tool"
+    ]
+  },
+  {
+    "id": "CS-62",
+    "title": "Call Tracking Data Pipeline to Google Sheets",
+    "industry": "Marketing & Advertising Agency",
+    "businessType": "Digital marketing agency serving home-service contractors",
+    "businessDescription": "An agency that runs SEO and paid lead generation for home-service and trades businesses and tracks results through call tracking.",
+    "bucket": "Intelligence & Reporting",
+    "problem": "Call tracking data had to be exported by hand for reporting, and pulling it directly from the call tracking API risked hitting rate limits. There was no clean, consistent data layer for analysing lead quality by client over time.",
+    "solution": "An automated pipeline was built that pulls call tracking data from BigQuery into a structured Google Sheets workbook. It supports month-on-month, quarter-on-quarter and year-on-year date filtering, holds back recent calls for 30 days so lead qualification is accurate, and tracks each client's historical performance.",
+    "howItWorks": [
+      "Call tracking data lands in BigQuery",
+      "n8n runs on a schedule and queries BigQuery for the selected date window",
+      "Apply a 30-day delay so only calls with a settled qualification status are counted",
+      "Map every field, including first-touch and conversion landing pages, into the right columns",
+      "Write the results into separate tabs in a Google Sheets workbook by client and period"
+    ],
+    "tools": [
+      "CallRail",
+      "BigQuery",
+      "n8n",
+      "Google Sheets"
+    ],
+    "phases": {
+      "diagnose": "Reviewed the existing manual export process and the reporting template the team was already using.",
+      "design": "Designed the data model, date-filter logic, qualification delay and workbook layout.",
+      "deploy": "Built the n8n workflow from BigQuery to Google Sheets and wired up every required field.",
+      "execute": "Completed internal QA, recorded a walkthrough and handed over for sign-off."
+    },
+    "outcomes": [
+      "All required fields, including first-touch landing page, populate automatically across every workbook tab",
+      "Manual call data exports replaced by a scheduled pipeline",
+      "Passed internal QA testing",
+      "Estimated tooling cost of about $0–$10 per month"
+    ],
+    "durationWeeks": 4,
+    "complexity": "Medium",
+    "lessons": [
+      "Some fields are nested inside other objects in the source system; check the tool's manual export to find where a 'missing' field really lives",
+      "Confirm the exact meaning of similar-looking fields (such as first-touch vs. conversion landing page) with the client before building",
+      "Reading from a data warehouse instead of the live API avoids rate-limit clashes with other tools"
+    ]
+  }
+]

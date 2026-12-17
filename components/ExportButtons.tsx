@@ -1,63 +1,47 @@
 'use client';
 
 import { useState } from 'react';
-import { Project, AgencyInput } from '@/lib/types';
+import { Project, BusinessInput } from '@/lib/types';
 
 interface ExportButtonsProps {
   projects: Project[];
-  input: AgencyInput;
+  input: BusinessInput;
 }
 
-// Text export generator (April 2026 update - bucket + projectType)
-function generateTextExport(projects: Project[], input: AgencyInput): string {
-  const bucketLabels: Record<string, string> = {
-    'Sales': '💰 Sales',
-    'Marketing': '📣 Marketing',
-    'Fulfillment & Operations': '⚙️ Fulfillment & Ops',
-    'Customer Experience & Retention': '❤️ CX & Retention',
-    'Intelligence & Reporting': '📊 Intelligence'
-  };
-  
-  const projectTypeLabels: Record<string, string> = {
-    'Internal': '🏠 Internal',
-    'External-Resellable': '🔄 Resell',
-    'Both': '♻️ Both'
-  };
+const industryLabel = (input: BusinessInput) =>
+  input.industry === 'Other' ? input.industryOther : input.industry;
 
-  let text = `# AI Project Roadmap for ${input.businessName || 'Your Agency'}\n`;
-  text += `Generated: ${new Date().toLocaleDateString()}\n\n`;
-  text += `Client Niches: ${input.clientNiches}\n`;
-  text += `Revenue Range: ${input.revenueRange}\n`;
-  text += `Current Services: ${input.currentServices.join(', ')}\n\n`;
-  text += `---\n\n`;
-  text += `Your AI roadmap surfaces projects across five core business areas:\n`;
-  text += `- Internal tools (for your own agency operations)\n`;
-  text += `- External/Resellable services (to offer clients)\n\n`;
-  text += `---\n\n`;
+const esc = (v: string) =>
+  String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
-  // Group by bucket
-  const buckets = ['Sales', 'Marketing', 'Fulfillment & Operations', 'Customer Experience & Retention', 'Intelligence & Reporting'];
-  
-  buckets.forEach(bucket => {
-    const bucketProjects = projects.filter(p => p.bucket === bucket);
-    if (bucketProjects.length === 0) return;
-    
-    text += `## ${bucketLabels[bucket]}\n\n`;
-    
-    bucketProjects.forEach((project, idx) => {
-      text += `### ${idx + 1}. ${project.name}\n`;
-      text += `   Type: ${projectTypeLabels[project.projectType]}\n`;
-      text += `   Score: ${project.scores.total.toFixed(1)}/10\n`;
-      text += `   ${project.description}\n`;
-      text += `   Problem: ${project.problem}\n`;
-      text += `   ROI: ${project.implementation.roiEstimate}\n`;
-      text += `   Tools: ${project.implementation.tools.join(', ')}\n\n`;
-    });
+const phaseLines = (p: Project) => [
+  ...p.implementation.diagnose.map(s => `Diagnose: ${s}`),
+  ...p.implementation.design.map(s => `Design: ${s}`),
+  ...p.implementation.deploy.map(s => `Deploy: ${s}`),
+  ...p.implementation.execute.map(s => `Execute: ${s}`),
+];
+
+function generateTextExport(projects: Project[], input: BusinessInput): string {
+  let text = `# AI Use Cases: ${input.businessType}\n`;
+  text += `Industry: ${industryLabel(input)}\n`;
+  text += `What they do: ${input.whatTheyDo}\n`;
+  text += `Services: ${input.services}\n\n`;
+
+  projects.forEach((p, i) => {
+    text += `## ${i + 1}. ${p.name}\n`;
+    text += `${p.bucket} | ${p.evidence} | Score ${p.scores.total.toFixed(1)}/10 | ${p.implementation.timeline}\n`;
+    text += `${p.description}\n`;
+    text += `Problem: ${p.problem}\n`;
+    text += `Why it fits: ${p.whyItFits}\n`;
+    text += `Tools: ${p.implementation.tools.join(', ')}\n`;
+    text += `3DX plan:\n${phaseLines(p).map(l => `  - ${l}`).join('\n')}\n`;
+    text += `ROI estimate: ${p.implementation.roiEstimate}\n`;
+    text += `Pitch: ${p.sellingKit.pitch}\n`;
+    text += `Discovery questions:\n${p.sellingKit.discoveryQuestions.map(q => `  - ${q}`).join('\n')}\n`;
+    text += `Proof: ${p.sellingKit.proofStory}\n\n`;
   });
 
-  text += `---\n`;
-  text += `Built by HireZim AI • AI Project Engine\n`;
-  
+  text += `---\nBuilt by HireZim AI • AI Project Engine\n`;
   return text;
 }
 
@@ -116,7 +100,7 @@ export default function ExportButtons({ projects, input }: ExportButtonsProps) {
   );
 }
 
-function generatePDFHTML(projects: Project[], input: AgencyInput): string {
+function generatePDFHTML(projects: Project[], input: BusinessInput): string {
   const brandPurple = '#B02DD6';
   const brandBlack = '#111111';
   
@@ -124,7 +108,7 @@ function generatePDFHTML(projects: Project[], input: AgencyInput): string {
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>AI Project Engine - ${input.businessName || 'Agency'} Plan</title>
+  <title>AI Project Engine - ${esc(input.businessType)} AI Use Cases</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
     
@@ -388,27 +372,23 @@ function generatePDFHTML(projects: Project[], input: AgencyInput): string {
   
   <div class="title-section">
     <div class="title">AI Project Engine</div>
-    <div class="subtitle">Your Personalized AI Implementation Roadmap</div>
+    <div class="subtitle">AI Use Cases Based on Proven Builds</div>
   </div>
   
   <div class="agency-info">
-    <div class="agency-name">${input.businessName || 'Your Agency'}</div>
+    <div class="agency-name">${esc(input.businessType)}</div>
     <div class="info-grid">
       <div class="info-item">
-        <div class="info-label">Agency Type</div>
-        <div class="info-value">${input.currentServices.join(', ') || 'Inferred from services'}</div>
+        <div class="info-label">Industry</div>
+        <div class="info-value">${esc(industryLabel(input))}</div>
       </div>
       <div class="info-item">
-        <div class="info-label">Client Niches</div>
-        <div class="info-value">${input.clientNiches}</div>
+        <div class="info-label">Services</div>
+        <div class="info-value">${esc(input.services)}</div>
       </div>
       <div class="info-item">
-        <div class="info-label">Revenue Range</div>
-        <div class="info-value">${input.revenueRange}</div>
-      </div>
-      <div class="info-item">
-        <div class="info-label">Current Services</div>
-        <div class="info-value">${input.currentServices.join(', ')}</div>
+        <div class="info-label">What they do</div>
+        <div class="info-value">${esc(input.whatTheyDo)}</div>
       </div>
     </div>
   </div>
@@ -419,37 +399,44 @@ function generatePDFHTML(projects: Project[], input: AgencyInput): string {
     ${projects.map((project, index) => `
     <div class="project-card">
       <div class="project-header">
-        <div class="project-name">${index + 1}. ${project.name}</div>
+        <div class="project-name">${index + 1}. ${esc(project.name)}</div>
         <div class="project-priority">Priority #${project.priority}</div>
       </div>
       <div class="project-meta">
-        <span>Bucket: ${project.bucket}</span>
-        <span>Type: ${project.projectType}</span>
+        <span>Bucket: ${esc(project.bucket)}</span>
+        <span>Evidence: ${project.evidence}</span>
+        <span>Timeline: ${esc(project.implementation.timeline)}</span>
         <span class="project-score">Score: ${project.scores.total.toFixed(1)}/10</span>
       </div>
       <div class="project-description">
-        <strong>Description:</strong> ${project.description}
+        <strong>Description:</strong> ${esc(project.description)}
       </div>
       <div class="project-description">
-        <strong>Problem Solved:</strong> ${project.problem}
+        <strong>Problem Solved:</strong> ${esc(project.problem)}
       </div>
       
       <div class="project-section">
         <div class="project-section-title">Tools Needed</div>
         <div class="tools-list">
-          ${project.implementation.tools.map(tool => `<span class="tool-tag">${tool}</span>`).join('')}
+          ${project.implementation.tools.map(tool => `<span class="tool-tag">${esc(tool)}</span>`).join('')}
         </div>
       </div>
       
       <div class="project-section">
-        <div class="project-section-title">Implementation Steps</div>
+        <div class="project-section-title">3DX Implementation Plan</div>
         <ul class="steps-list">
-          ${project.implementation.steps.map(step => `<li>${step}</li>`).join('')}
+          ${phaseLines(project).map(step => `<li>${esc(step)}</li>`).join('')}
         </ul>
       </div>
       
       <div class="roi-box">
-        <span class="roi-label">ROI Estimate:</span> ${project.implementation.roiEstimate}
+        <span class="roi-label">ROI Estimate:</span> ${esc(project.implementation.roiEstimate)}
+      </div>
+      <div class="project-section">
+        <div class="project-section-title">Pitch</div>
+        <div class="project-description">${esc(project.sellingKit.pitch)}</div>
+        <div class="project-section-title">Discovery Questions</div>
+        <ul class="steps-list">${project.sellingKit.discoveryQuestions.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
       </div>
     </div>
     `).join('')}

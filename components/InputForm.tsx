@@ -1,88 +1,58 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AgencyInput } from '@/lib/types';
+import { INDUSTRIES } from '@/lib/industries';
+import { BusinessInput } from '@/lib/types';
+
+const EMPTY: BusinessInput = {
+  industry: '',
+  industryOther: '',
+  businessType: '',
+  whatTheyDo: '',
+  services: '',
+  painPoints: '',
+  goals: '',
+  techStack: '',
+};
+
+const inputClass =
+  'w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary';
 
 export default function InputForm() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [formData, setFormData] = useState<AgencyInput>({
-    businessName: '',
-    clientNiches: '',
-    revenueRange: '',
-    currentServices: [],
-    techStack: '',
-    painPoints: '',
-    goals: ''
-  });
+  const [error, setError] = useState('');
+  const [form, setForm] = useState<BusinessInput>(EMPTY);
+  const [accessCode, setAccessCode] = useState('');
 
-  const revenueRanges = [
-    'Under $100K',
-    '$100K - $500K',
-    '$500K - $1M',
-    '$1M - $5M',
-    '$5M+'
-  ];
+  useEffect(() => {
+    setAccessCode(localStorage.getItem('accessCode') ?? '');
+  }, []);
 
-  // Expanded services list (April 2026)
-  const services = [
-    'Social Media Management',
-    'SEO',
-    'PPC/Paid Ads',
-    'Content Marketing',
-    'Email Marketing',
-    'Web Design',
-    'Branding',
-    'Video Production',
-    'Analytics/Reporting',
-    'Client Consulting',
-    'Direct Mail',
-    'CTV/Connected TV',
-    'TikTok Ads',
-    'AI Search/GEO',
-    'SMS Marketing',
-    'Reputation Management',
-    'Podcast Production',
-    'Video Production',
-    'PR/Earned Media',
-    'Other'
-  ];
-
-  const toggleService = (service: string) => {
-    setFormData(prev => ({
-      ...prev,
-      currentServices: prev.currentServices.includes(service)
-        ? prev.currentServices.filter(s => s !== service)
-        : [...prev.currentServices, service]
-    }));
-  };
+  const set = (key: keyof BusinessInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setForm(prev => ({ ...prev, [key]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-
-    localStorage.setItem('agencyInput', JSON.stringify(formData));
+    setError('');
+    localStorage.setItem('accessCode', accessCode);
 
     try {
       const response = await fetch('/api/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
+        headers: { 'Content-Type': 'application/json', 'x-access-code': accessCode },
+        body: JSON.stringify(form),
       });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Request failed. Please try again.');
 
-      if (!response.ok) {
-        const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.error || 'Request failed');
-      }
-
-      const data = await response.json();
+      localStorage.setItem('businessInput', JSON.stringify(form));
       localStorage.setItem('projects', JSON.stringify(data));
       router.push('/results');
-    } catch (error) {
-      console.error('Error:', error);
-      const msg = error instanceof Error ? error.message : 'Failed to generate. Please try again.';
-      alert(msg);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to generate. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -91,103 +61,127 @@ export default function InputForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="block text-sm font-medium mb-1">Business Name *</label>
-        <input
-          required
-          type="text"
-          value={formData.businessName}
-          onChange={e => setFormData({ ...formData, businessName: e.target.value })}
-          placeholder="Your agency or business name"
-          className="w-full p-3 border rounded-lg"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-1">Client Niches *</label>
-        <input
-          required
-          type="text"
-          value={formData.clientNiches}
-          onChange={e => setFormData({ ...formData, clientNiches: e.target.value })}
-          placeholder="e.g., HVAC, E-commerce, SaaS"
-          className="w-full p-3 border rounded-lg"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-1">Revenue Range *</label>
-        <select
-          required
-          value={formData.revenueRange}
-          onChange={e => setFormData({ ...formData, revenueRange: e.target.value })}
-          className="w-full p-3 border rounded-lg"
-        >
-          <option value="">Select...</option>
-          {revenueRanges.map(r => <option key={r} value={r}>{r}</option>)}
+        <label className="block text-sm font-medium mb-1">Industry *</label>
+        <select required value={form.industry} onChange={set('industry')} className={inputClass}>
+          <option value="">Select an industry...</option>
+          {INDUSTRIES.map(i => (
+            <option key={i} value={i}>{i}</option>
+          ))}
         </select>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium mb-2">Services (click to select) *</label>
-        <div className="flex flex-wrap gap-2">
-          {services.map(s => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => toggleService(s)}
-              className={`px-3 py-2 rounded-full text-sm border transition-all ${
-                formData.currentServices.includes(s)
-                  ? 'bg-primary text-white border-primary'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-primary hover:text-primary'
-              }`}
-            >
-              {s}
-            </button>
-          ))}
+      {form.industry === 'Other' && (
+        <div>
+          <label className="block text-sm font-medium mb-1">Describe the industry *</label>
+          <input
+            required
+            type="text"
+            value={form.industryOther}
+            onChange={set('industryOther')}
+            placeholder="e.g., Commercial solar installation"
+            className={inputClass}
+          />
         </div>
+      )}
+
+      <div>
+        <label className="block text-sm font-medium mb-1">Type of business *</label>
+        <input
+          required
+          type="text"
+          value={form.businessType}
+          onChange={set('businessType')}
+          placeholder="e.g., Residential HVAC contractor with 12 technicians"
+          className={inputClass}
+        />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-1">Tech Stack</label>
+        <label className="block text-sm font-medium mb-1">What does the business do? *</label>
+        <textarea
+          required
+          value={form.whatTheyDo}
+          onChange={set('whatTheyDo')}
+          placeholder="Who they serve, how they get customers, how the work gets delivered"
+          rows={3}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium mb-1">Services or products they provide *</label>
+        <textarea
+          required
+          value={form.services}
+          onChange={set('services')}
+          placeholder="e.g., AC installs, furnace repair, annual maintenance plans, emergency callouts"
+          rows={2}
+          className={inputClass}
+        />
+      </div>
+
+      <details className="group rounded-lg border border-gray-200 p-4">
+        <summary className="cursor-pointer text-sm font-medium text-gray-700">
+          Optional: pain points, goals and current tools (better results)
+        </summary>
+        <div className="mt-4 space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-1">Known pain points</label>
+            <textarea
+              value={form.painPoints}
+              onChange={set('painPoints')}
+              placeholder="e.g., Missed calls after hours, slow quote follow-up, manual scheduling"
+              rows={2}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Goals</label>
+            <textarea
+              value={form.goals}
+              onChange={set('goals')}
+              placeholder="e.g., Book more maintenance plans, grow without hiring office staff"
+              rows={2}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">Current tools</label>
+            <input
+              type="text"
+              value={form.techStack}
+              onChange={set('techStack')}
+              placeholder="e.g., GoHighLevel, ServiceTitan, QuickBooks"
+              className={inputClass}
+            />
+          </div>
+        </div>
+      </details>
+
+      <div>
+        <label className="block text-sm font-medium mb-1">Class access code</label>
         <input
           type="text"
-          value={formData.techStack}
-          onChange={e => setFormData({ ...formData, techStack: e.target.value })}
-          placeholder="e.g., HubSpot, WordPress"
-          className="w-full p-3 border rounded-lg"
+          value={accessCode}
+          onChange={e => setAccessCode(e.target.value)}
+          placeholder="From your course portal"
+          className={inputClass}
+          autoComplete="off"
         />
       </div>
 
-      <div>
-        <label className="block text-sm font-medium mb-1">Pain Points / Opportunities *</label>
-        <textarea
-          required
-          value={formData.painPoints}
-          onChange={e => setFormData({ ...formData, painPoints: e.target.value })}
-          placeholder="e.g., Losing leads, slow follow-up, manual reporting, no automation, inconsistent client results"
-          rows={2}
-          className="w-full p-3 border rounded-lg"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium mb-1">Goals *</label>
-        <textarea
-          required
-          value={formData.goals}
-          onChange={e => setFormData({ ...formData, goals: e.target.value })}
-          placeholder="e.g., Double revenue, scale team, launch new service, reduce costs, improve client retention, automate follow-up"
-          rows={2}
-          className="w-full p-3 border rounded-lg"
-        />
-      </div>
+      {error && (
+        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+          {error}
+        </div>
+      )}
 
       <button
         type="submit"
         disabled={loading}
         className="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition-colors disabled:bg-gray-400"
       >
-        {loading ? 'Generating...' : '🚀 Generate My AI Projects'}
+        {loading ? 'Building the roadmap (about a minute)...' : 'Generate AI Use Cases'}
       </button>
     </form>
   );

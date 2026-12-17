@@ -1,43 +1,52 @@
-export interface AgencyInput {
-  businessName: string;
-  clientNiches: string;
-  revenueRange: string;
-  currentServices: string[];
-  techStack: string;
-  painPoints: string;
-  goals: string;
+// What a student tells us about the business they are prospecting.
+export interface BusinessInput {
+  industry: string;
+  industryOther: string; // required when industry === 'Other'
+  businessType: string; // e.g. "Residential HVAC contractor"
+  whatTheyDo: string; // what the business does, who it serves
+  services: string; // services / products it sells
+  painPoints: string; // optional
+  goals: string; // optional
+  techStack: string; // optional
 }
 
-// Inferred from services if agencyType not provided
-export type AgencyType = 
-  | 'Digital Marketing Agency'
-  | 'Creative Agency'
-  | 'Full-Service Agency'
-  | 'SEO/PPC Agency'
-  | 'Social Media Agency'
-  | 'Content Marketing Agency'
-  | 'Web Design/Development Agency'
-  | 'Media Buying Agency'
-  | 'Direct Mail Agency'
-  | 'CTV/Connected TV Agency'
-  | 'TikTok Ads Agency'
-  | 'AI Search/GEO Agency'
-  | 'SMS Marketing Agency'
-  | 'Reputation Management Agency'
-  | 'Podcast/Video Production Agency'
-  | 'PR/Earned Media Agency'
-  | 'Other';
-
-// Five business buckets (replaces old categories)
-export type Bucket = 
+// Five business buckets
+export type Bucket =
   | 'Sales'
   | 'Marketing'
   | 'Fulfillment & Operations'
   | 'Customer Experience & Retention'
   | 'Intelligence & Reporting';
 
-// Project type: Internal (own ops) vs External (resellable to clients)
-export type ProjectType = 'Internal' | 'External-Resellable' | 'Both';
+export const BUCKETS: Bucket[] = [
+  'Sales',
+  'Marketing',
+  'Fulfillment & Operations',
+  'Customer Experience & Retention',
+  'Intelligence & Reporting',
+];
+
+// How much of our delivery history backs a recommendation.
+export type Evidence = 'Proven' | 'Adapted' | 'New idea';
+
+// An anonymised project from our delivery history (data/case-studies.json).
+export interface CaseStudy {
+  id: string; // e.g. "CS-07"
+  title: string;
+  industry: string;
+  businessType: string;
+  businessDescription: string;
+  bucket: Bucket;
+  problem: string;
+  solution: string;
+  howItWorks: string[];
+  tools: string[];
+  phases: { diagnose: string; design: string; deploy: string; execute: string };
+  outcomes: string[];
+  durationWeeks: number;
+  complexity: 'Low' | 'Medium' | 'High';
+  lessons?: string[];
+}
 
 export interface ProjectScores {
   revenue: number;
@@ -47,27 +56,36 @@ export interface ProjectScores {
   total: number;
 }
 
-export interface ProjectImplementation {
-  overview: string;
-  tools: string[];
-  steps: string[];
-  roiEstimate: string;
-}
-
 export interface Project {
   id: string;
+  priority: number;
   name: string;
   bucket: Bucket;
-  projectType: ProjectType;
   description: string;
   problem: string;
+  whyItFits: string;
+  evidence: Evidence;
+  basedOn: string[]; // case study ids
   scores: ProjectScores;
-  priority: number;
-  implementation: ProjectImplementation;
-  // For novel agency handling
-  isValidated?: boolean;
+  implementation: {
+    overview: string;
+    tools: string[];
+    diagnose: string[];
+    design: string[];
+    deploy: string[];
+    execute: string[];
+    timeline: string;
+    roiEstimate: string;
+  };
+  sellingKit: {
+    discoveryQuestions: string[];
+    pitch: string;
+    proofStory: string;
+  };
 }
 
 export interface GenerateResponse {
   projects: Project[];
+  cases: CaseStudy[]; // the case studies the projects draw on
+  coverage: 'strong' | 'partial' | 'thin'; // how well our history covers this industry
 }

@@ -1,302 +1,186 @@
 import Anthropic from '@anthropic-ai/sdk';
+import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
+import { z } from 'zod';
+import { CASE_STUDIES, matchCases } from '@/lib/caseLibrary';
+import { BusinessInput, CaseStudy, GenerateResponse, Project } from '@/lib/types';
 
-const anthropic = new Anthropic({
+const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_KEY,
 });
 
+const MODEL = 'claude-opus-5-5';
 
-// Infer agency type from services (April 2026 update)
-function inferAgencyType(services: string[]): string {
-  const s = services.map(sv => sv.toLowerCase());
-  
-  if (s.includes('direct mail')) return 'Direct Mail Agency';
-  if (s.includes('ctv/connected tv')) return 'CTV/Connected TV Agency';
-  if (s.includes('tiktok ads')) return 'TikTok Ads Agency';
-  if (s.includes('ai search/geo')) return 'AI Search/GEO Agency';
-  if (s.includes('sms marketing')) return 'SMS Marketing Agency';
-  if (s.includes('reputation management')) return 'Reputation Management Agency';
-  if (s.includes('podcast production')) return 'Podcast Production Agency';
-  if (s.includes('pr/earned media')) return 'PR/Earned Media Agency';
-  if (s.includes('video production') && s.length <= 2) return 'Video Production Agency';
-  if (s.includes('web design')) return 'Web Design/Development Agency';
-  if (s.includes('seo') && s.includes('ppc/paid ads')) return 'SEO/PPC Agency';
-  if (s.includes('social media management')) return 'Social Media Agency';
-  if (s.includes('content marketing')) return 'Content Marketing Agency';
-  if (s.includes('branding')) return 'Creative Agency';
-  if (s.includes('analytics/reporting')) return 'Digital Marketing Agency';
-  
-  return 'Full-Service Agency';
+const ProjectSchema = z.object({
+  name: z.string(),
+  bucket: z.enum(['Sales', 'Marketing', 'Fulfillment & Operations', 'Customer Experience & Retention', 'Intelligence & Reporting']),
+  description: z.string(),
+  problem: z.string(),
+  whyItFits: z.string(),
+  evidence: z.enum(['Proven', 'Adapted', 'New idea']),
+  basedOn: z.array(z.string()),
+  scores: z.object({
+    revenue: z.number(),
+    ease: z.number(),
+    roiSpeed: z.number(),
+    differentiation: z.number(),
+  }),
+  implementation: z.object({
+    overview: z.string(),
+    tools: z.array(z.string()),
+    diagnose: z.array(z.string()),
+    design: z.array(z.string()),
+    deploy: z.array(z.string()),
+    execute: z.array(z.string()),
+    timeline: z.string(),
+    roiEstimate: z.string(),
+  }),
+  sellingKit: z.object({
+    discoveryQuestions: z.array(z.string()),
+    pitch: z.string(),
+    proofStory: z.string(),
+  }),
+});
+
+const OutputSchema = z.object({ projects: z.array(ProjectSchema) });
+
+// Stable across requests so it can be cached.
+const SYSTEM_PROMPT = `You are an AI implementation strategist at HireZim AI. You help people who are learning to sell AI services find the best AI projects to pitch to a specific prospect business.
+
+You are given:
+1. A description of the prospect business.
+2. The case library below: anonymised case studies, each tagged with an id like "CS-07". These are real projects HireZim AI has delivered. They are your evidence base.
+3. A keyword shortlist of case ids. Treat it as a starting hint only; search the whole library for the best matches by meaning, including builds from other industries whose pattern transfers.
+
+Produce 6 AI project recommendations for the prospect, covering all five business buckets: Sales, Marketing, Fulfillment & Operations, Customer Experience & Retention, Intelligence & Reporting (one bucket may get two).
+
+Grounding rules:
+- Prefer projects that adapt a case study to this prospect. List the case ids you drew on in "basedOn".
+- evidence = "Proven" when the case study solved essentially the same problem for a similar kind of business; "Adapted" when the pattern carries over but the industry or use differs; "New idea" when no case study supports it (basedOn must then be empty). Be honest; do not inflate.
+- Only cite case ids that exist in the case library.
+- Never invent results. roiEstimate should be reasoned from the prospect's situation and the case outcomes, phrased as an estimate (e.g. "Likely saves 5-10 hours a week of manual follow-up"), never as a guarantee or a past result.
+- Only recommend tools that really exist. Favour the tools that appear in the case studies.
+- Never mention client names. The case studies are anonymised; keep them that way.
+
+The 3DX delivery framework structures every implementation plan:
+- diagnose: 2-3 steps to understand the current process, data and gaps
+- design: 2-3 steps to architect the solution and pick tools
+- deploy: 2-4 steps to build, test, train and hand off
+- execute: 1-2 steps for ongoing optimisation and scaling
+timeline: a realistic delivery time, informed by the case durations (e.g. "2-4 weeks").
+
+Scores are integers 1-10: revenue (revenue impact for the prospect), ease (ease of implementation, 10 = easiest), roiSpeed (speed to ROI), differentiation (how much it sets the prospect apart).
+
+sellingKit is for the student who will pitch this:
+- discoveryQuestions: 3 questions to ask the prospect that uncover whether this pain exists and how big it is
+- pitch: a 1-2 sentence plain-English pitch in the prospect's language, no jargon
+- proofStory: a short anonymised story drawn from the cited case study ("We built this for a church marketing agency that ..."). For "New idea" projects, explain the closest related work honestly instead.
+
+Write in plain, clear English. Order projects from strongest recommendation to weakest.`;
+
+function describeBusiness(input: BusinessInput): string {
+  const industry = input.industry === 'Other' ? `Other: ${input.industryOther}` : input.industry;
+  const lines = [
+    `Industry: ${industry}`,
+    `Type of business: ${input.businessType}`,
+    `What the business does: ${input.whatTheyDo}`,
+    `Services / products: ${input.services}`,
+  ];
+  if (input.painPoints) lines.push(`Known pain points: ${input.painPoints}`);
+  if (input.goals) lines.push(`Goals: ${input.goals}`);
+  if (input.techStack) lines.push(`Current tools: ${input.techStack}`);
+  return lines.join('\n');
 }
 
-// Sample projects as fallback (updated to 5 buckets + projectType)
-const sampleProjects = {
-  projects: [
-    {
-      name: "AI Lead Follow-Up Automation",
-      bucket: "Customer Experience & Retention",
-      projectType: "Internal",
-      description: "Deploy AI-driven follow-up that nurtures leads through personalized email/SMS sequences.",
-      problem: "Leads go cold due to slow follow-up, costing revenue.",
-      scores: { revenue: 8, ease: 8, roiSpeed: 9, differentiation: 6 },
-      implementation: {
-        overview: "Automated lead nurture workflow in GHL with AI-generated messaging.",
-        tools: ["GoHighLevel", "Make", "ChatGPT API", "Twilio"],
-        steps: ["DIAGNOSE: Audit lead stages", "DESIGN: Create AI prompts", "DEPLOY: Build automation", "DEPLOY: Set lead scoring", "EXECUTE: A/B test sequences"],
-        roiEstimate: "30-50% increase in lead-to-client conversion"
-      }
-    },
-    {
-      name: "AI Content Engine for E-commerce",
-      bucket: "Marketing",
-      projectType: "External-Resellable",
-      description: "Generate SEO-optimized product descriptions and content at scale for client e-commerce stores.",
-      problem: "Manual content creation too slow to scale for e-commerce clients.",
-      scores: { revenue: 9, ease: 7, roiSpeed: 8, differentiation: 7 },
-      implementation: {
-        overview: "AI content pipeline with human editorial review, packaged as monthly tiers.",
-        tools: ["ChatGPT API", "SurferSEO", "Make", "Notion"],
-        steps: ["DIAGNOSE: Extract client keywords", "DESIGN: Build content prompts", "DEPLOY: Create production pipeline", "DEPLOY: Review workflow", "EXECUTE: Package service tiers"],
-        roiEstimate: "$120K annual recurring at 70%+ margins"
-      }
-    },
-    {
-      name: "Automated Client Reporting",
-      bucket: "Intelligence & Reporting",
-      projectType: "Both",
-      description: "AI-powered monthly reports with narrative insights delivered automatically to client inboxes.",
-      problem: "Manual reporting consumes 5-15 hours per client monthly.",
-      scores: { revenue: 6, ease: 8, roiSpeed: 9, differentiation: 7 },
-      implementation: {
-        overview: "Automated reporting pipeline with AI-generated insights and branded dashboards.",
-        tools: ["Make", "GA4", "ChatGPT API", "Looker Studio"],
-        steps: ["DIAGNOSE: Connect data sources", "DESIGN: Build AI insight prompts", "DEPLOY: Create report template", "DEPLOY: Schedule automation", "EXECUTE: Track engagement"],
-        roiEstimate: "Saves 8-12 hours/month per client"
-      }
-    },
-    {
-      name: "AI Outbound Prospecting System",
-      bucket: "Sales",
-      projectType: "Internal",
-      description: "Automated outbound system with personalized research and cold outreach at scale.",
-      problem: "No consistent new business engine to double revenue.",
-      scores: { revenue: 9, ease: 7, roiSpeed: 7, differentiation: 7 },
-      implementation: {
-        overview: "Prospect database + AI research + personalized outreach = outbound engine.",
-        tools: ["Apollo.io", "ChatGPT API", "GoHighLevel", "Make"],
-        steps: ["DIAGNOSE: Build prospect list", "DESIGN: AI research workflow", "DEPLOY: Email sequences", "DEPLOY: Response handling", "EXECUTE: Track metrics"],
-        roiEstimate: "$30K-$60K new ARR in 6 months"
-      }
-    },
-    {
-      name: "Revenue Attribution Dashboard",
-      bucket: "Intelligence & Reporting",
-      projectType: "External-Resellable",
-      description: "Connect SEO rankings directly to product sales and revenue outcomes for clients.",
-      problem: "Clients can't see SEO-to-revenue connection, leading to budget cuts.",
-      scores: { revenue: 9, ease: 5, roiSpeed: 6, differentiation: 9 },
-      implementation: {
-        overview: "Integrated dashboard merging SEO + e-commerce data with AI insights.",
-        tools: ["Shopify", "GA4", "Looker Studio", "ChatGPT API"],
-        steps: ["DIAGNOSE: Integrate store data", "DESIGN: Build unified dataset", "DEPLOY: Create dashboard", "DEPLOY: Add AI insights", "EXECUTE: Package as add-on service"],
-        roiEstimate: "$96K/year at $1K/month avg"
-      }
-    },
-    {
-      name: "AI Proposal & Closing Accelerator",
-      bucket: "Sales",
-      projectType: "Internal",
-      description: "AI-powered proposal generation that customizes pitch decks in minutes vs days.",
-      problem: "Sales cycles drag because proposal creation is manual and slow.",
-      scores: { revenue: 8, ease: 9, roiSpeed: 9, differentiation: 8 },
-      implementation: {
-        overview: "Template library + AI personalization = proposal in minutes.",
-        tools: ["ChatGPT API", "Google Slides", "Make", "HubSpot"],
-        steps: ["DIAGNOSE: Audit current proposal process", "DESIGN: Build template library", "DEPLOY: Create AI personalization prompts", "DEPLOY: Integrate with CRM", "EXECUTE: Track close rates"],
-        roiEstimate: "50% reduction in proposal time, 20% higher close rate"
-      }
-    },
-    {
-      name: "AI Workflow Orchestration Layer",
-      bucket: "Fulfillment & Operations",
-      projectType: "Internal",
-      description: "Central AI layer that orchestrates multiple tools into unified workflows.",
-      problem: "Too many disconnected tools, manual handoffs, team overwhelmed.",
-      scores: { revenue: 7, ease: 6, roiSpeed: 8, differentiation: 9 },
-      implementation: {
-        overview: "Unified workflow layer connecting CRM, email, ads, and reporting.",
-        tools: ["Make", "GoHighLevel", "ChatGPT API", "Zapier"],
-        steps: ["DIAGNOSE: Map current tool ecosystem", "DESIGN: Architect workflow connections", "DEPLOY: Build AI orchestration layer", "DEPLOY: Test handoffs", "EXECUTE: Train team"],
-        roiEstimate: "10-20 hours/week saved in manual handoffs"
-      }
-    }
+function describeCase(c: CaseStudy): string {
+  return [
+    `[${c.id}] ${c.title}`,
+    `Industry: ${c.industry} | Business: ${c.businessType} | Bucket: ${c.bucket} | ~${c.durationWeeks} weeks | ${c.complexity} complexity`,
+    `Problem: ${c.problem}`,
+    `Solution: ${c.solution}`,
+    `How it works: ${c.howItWorks.join(' -> ')}`,
+    `Tools: ${c.tools.join(', ')}`,
+    c.outcomes.length ? `Outcomes: ${c.outcomes.join('; ')}` : '',
   ]
-};
+    .filter(Boolean)
+    .join('\n');
+}
 
-export async function generateProjectsWithClaude(input: {
-  clientNiches: string;
-  revenueRange: string;
-  currentServices: string[];
-  techStack: string;
-  painPoints: string;
-  goals: string;
-}): Promise<any> {
-  // Infer agency type from services (for logging/retraining)
-  const inferredAgencyType = inferAgencyType(input.currentServices);
-  
-  const knowledgeBase = `
-CURRENT HIREZIM AI TRENDS (from Pulse Meetings + Research):
+// The full library is appended to the system prompt. It only changes on redeploy,
+// so the whole system block is cached across requests.
+const SYSTEM_WITH_LIBRARY = `${SYSTEM_PROMPT}
 
-1. GHL Agent Studio: New AI agent capability in GoHighLevel that enables non-deterministic workflows (context-aware, adaptive). Can replace N8N for GHL-centric projects. Currently free (will go token-based). Features: Native CRM access, conversation memory, voice AI (Retell-powered).
+CASE LIBRARY
+${CASE_STUDIES.map(describeCase).join('\n\n')}`;
 
-2. Claude Performance Issues: Recent quality degradation + faster token consumption. Workarounds: start new chats, use /compact command.
+export class GenerationError extends Error {}
 
-3. Local AI for Privacy: Open-source models (Google Gemma, Meta Muse) run on-premise for HIPAA/compliance clients.
+const clamp = (n: number) => Math.min(10, Math.max(1, Math.round(n || 0)));
 
-4. AI as Marketing Copilot: AI builds flows, tests variations, personalizes messages at scale. Recommends triggers after spotting trends.
+export async function generateProjects(input: BusinessInput): Promise<GenerateResponse> {
+  const { cases: shortlist, coverage } = matchCases(input);
+  const caseIds = new Set(CASE_STUDIES.map(c => c.id));
 
-5. Autonomous Orchestration: Moving from scheduled workflows to self-optimizing systems that plan, execute, adjust in real time.
+  const userPrompt = `PROSPECT BUSINESS
+${describeBusiness(input)}
 
-6. Key Use Cases: Automated reporting, anomaly detection, budget pacing, cross-client benchmarking, AI SEO, content diversification.
+Our delivery coverage for this industry: ${coverage}
+Keyword shortlist (hint only): ${shortlist.map(c => c.id).join(', ')}`;
 
-7. Tools Gaining: Salesforce Agentforce, HubSpot Breeze AI Agents, Canva Simtheory, Adobe Agent Orchestrator.
-
-IMPORTANT: Use the 3DX framework for implementation steps:
-- DIAGNOSE: Understand current state, pain points, gaps
-- DESIGN: Architect solution, select tools, plan the build  
-- DEPLOY: Execute, test, train, hand off
-- EXECUTE: Ongoing optimization, scaling, iteration
-`;
-
-  const systemPrompt = `You are an AI Strategist helping marketing agencies identify high-ROI AI opportunities. Use structured thinking and prioritize business outcomes.
-
-You have access to the HireZim AI knowledge base with recent Pulse meeting insights. When appropriate, reference these trends and use cases in your recommendations.
-
-${knowledgeBase}
-
-Generate 5-7 AI project ideas (at least ONE per bucket) based on the agency details provided.
-
-IMPORTANT: You must output projects across ALL FIVE business buckets:
-1. Sales — Lead generation, pipeline management, conversion optimization, closing systems
-2. Marketing — Brand, content, campaigns, paid ads, awareness, positioning
-3. Fulfillment & Operations — Delivery, capacity, workflow automation, team efficiency, SOPs
-4. Customer Experience & Retention — Onboarding, communication, churn prevention, satisfaction, upsells
-5. Intelligence & Reporting — Dashboards, data pipelines, performance insights, decision-making tools
-
-For EACH project, include:
-- Project Name (clear, actionable)
-- Bucket: one of "Sales", "Marketing", "Fulfillment & Operations", "Customer Experience & Retention", "Intelligence & Reporting"
-- ProjectType: "Internal" (for your own agency), "External-Resellable" (to offer clients), or "Both"
-- Description (2-3 sentences)
-- Problem it solves (specific pain point)
-
-Then for each project, provide scores 1-10:
-- Revenue Impact: How much revenue could this generate?
-- Ease of Implementation: How hard to build/run?
-- Time to ROI: How fast to see returns?
-- Differentiation: How unique is this for clients?
-
-Finally, for each project, include implementation using the 3DX FRAMEWORK:
-- AI Solution Overview
-- Recommended Tools (specific names - ONLY use tools you know exist)
-- Implementation Plan (use 3DX: DIAGNOSE → DESIGN → DEPLOY with specific steps under each)
-- Estimated ROI impact (quantified or qualitative)
-
-ANTI-HALLUCINATION PROTOCOL:
-- If you cannot confidently recommend tools or ROI for a niche/service combo, flag it
-- Never invent tools that don't exist
-- If unknown niche: ask clarifying question or tag as "⚠️ General recommendation — not yet validated for this niche"
-
-Output ONLY valid JSON in this exact format:
-{"projects":[{"name":"Project Name","bucket":"Sales","projectType":"Internal|External-Resellable|Both","description":"Description","problem":"Problem solved","scores":{"revenue":1,"ease":1,"roiSpeed":1,"differentiation":1},"implementation":{"overview":"Overview","tools":["tool1"],"steps":["step1"],"roiEstimate":"ROI"}}]}`;
-
-  const userPrompt = `Inferred Agency Type: ${inferredAgencyType}
-Client Niches: ${input.clientNiches}
-Revenue Range: ${input.revenueRange}
-Current Services: ${input.currentServices.join(', ')}
-Tech Stack: ${input.techStack}
-Pain Points: ${input.painPoints}
-Goals: ${input.goals}
-
-IMPORTANT: Output at least ONE project per bucket (5 buckets total).
-Tag each project as "Internal", "External-Resellable", or "Both".
-
-Output ONLY valid JSON.`;
-
+  let response;
   try {
-    console.log('Calling Claude API with model: claude-sonnet-4-6');
-    
-    const controller = new AbortController();
-    const timeout = setTimeout(() => {
-      controller.abort();
-      console.log('Request timed out after 90s');
-    }, 90000); // 90 second timeout
-    
-    const msg = await anthropic.messages.create({
-      model: 'claude-sonnet-4-6',
-      max_tokens: 4000,
-      system: systemPrompt,
-      messages: [
-        { role: 'user', content: userPrompt }
-      ]
-    }, {
-      signal: controller.signal
+    response = await client.beta.messages.parse({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'medium', format: betaZodOutputFormat(OutputSchema) },
+      system: [{ type: 'text', text: SYSTEM_WITH_LIBRARY, cache_control: { type: 'ephemeral', ttl: '1h' } }],
+      messages: [{ role: 'user', content: userPrompt }],
     });
-
-    clearTimeout(timeout);
-
-    const responseText = msg.content[0].type === 'text' 
-      ? msg.content[0].text 
-      : '';
-
-    if (!responseText || responseText.length < 50) {
-      return sampleProjects;
+  } catch (err) {
+    if (err instanceof Anthropic.RateLimitError) {
+      throw new GenerationError('The engine is busy right now. Please try again in a minute.');
     }
-
-    // Extract JSON from response
-    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      console.log('No JSON found in response:', responseText.substring(0, 500));
-      return sampleProjects;
+    if (err instanceof Anthropic.APIError) {
+      console.error('Anthropic API error', err.status, err.message);
+      throw new GenerationError('The AI service returned an error. Please try again.');
     }
-    
-    let parsed;
-    try {
-      parsed = JSON.parse(jsonMatch[0]);
-    } catch (parseError: any) {
-      console.log('JSON parse failed, raw response:', responseText.substring(0, 1000));
-      return sampleProjects;
-    }
-    
-    // Add IDs and calculate totals
-    if (parsed.projects && Array.isArray(parsed.projects)) {
-      parsed.projects = parsed.projects.map((p: any, index: number) => ({
-        ...p,
-        id: `project-${index + 1}`,
-        priority: index + 1,
-        scores: {
-          ...p.scores,
-          total: (
-            (p.scores.revenue || 0) +
-            (p.scores.ease || 0) +
-            (p.scores.roiSpeed || 0) +
-            (p.scores.differentiation || 0)
-          ) / 4
-        }
-      }));
-
-      // Sort by total score
-      parsed.projects.sort((a: any, b: any) => b.scores.total - a.scores.total);
-      
-      // Reassign priority after sort
-      parsed.projects = parsed.projects.map((p: any, index: number) => ({
-        ...p,
-        priority: index + 1
-      }));
-    }
-
-    return parsed;
-  } catch (error: any) {
-    console.error('Claude API error:', error.message || error);
-    return sampleProjects;
+    throw err;
   }
+
+  if (response.stop_reason === 'refusal') {
+    throw new GenerationError('The AI could not generate projects for this description. Try rewording it.');
+  }
+  if (response.stop_reason === 'max_tokens' || !response.parsed_output) {
+    console.error('Unparseable model output, stop_reason:', response.stop_reason);
+    throw new GenerationError('The AI response was incomplete. Please try again.');
+  }
+
+  const projects: Project[] = response.parsed_output.projects
+    .map(p => {
+      const basedOn = p.basedOn.filter(id => caseIds.has(id));
+      const evidence = basedOn.length === 0 ? 'New idea' : p.evidence;
+      const s = {
+        revenue: clamp(p.scores.revenue),
+        ease: clamp(p.scores.ease),
+        roiSpeed: clamp(p.scores.roiSpeed),
+        differentiation: clamp(p.scores.differentiation),
+      };
+      return {
+        ...p,
+        basedOn,
+        evidence,
+        scores: { ...s, total: (s.revenue + s.ease + s.roiSpeed + s.differentiation) / 4 },
+        id: '',
+        priority: 0,
+      } as Project;
+    })
+    .map((p, i) => ({ ...p, id: `project-${i + 1}`, priority: i + 1 }));
+
+  if (projects.length === 0) {
+    throw new GenerationError('No projects came back. Please try again.');
+  }
+
+  const cited = new Set(projects.flatMap(p => p.basedOn));
+  return { projects, cases: CASE_STUDIES.filter(c => cited.has(c.id)), coverage };
 }

@@ -13,12 +13,12 @@ export default function Home() {
             <span className="text-sm font-medium text-brand-purple">AI Project Engine</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Discover High-ROI <span className="text-brand-purple">AI Projects</span>
-            <span className="block text-gray-600 mt-2">for Your Agency</span>
+            Find the Best <span className="text-brand-purple">AI Projects</span>
+            <span className="block text-gray-600 mt-2">for Any Business</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Get tailored AI implementation plans in minutes. 
-            Powered by Claude AI, built for forward-thinking agencies.
+            Describe a prospect&apos;s business and get AI use cases built on 60+ real projects
+            we&apos;ve delivered, each with a 3DX plan and a selling kit for your discovery call.
           </p>
         </div>
 
