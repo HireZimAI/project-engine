@@ -4,8 +4,6 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_KEY,
 });
 
-console.log('API Key present:', !!process.env.ANTHROPIC_API_KEY);
-console.log('API Key prefix:', process.env.ANTHROPIC_API_KEY?.substring(0, 10) || 'NONE');
 
 // Infer agency type from services (April 2026 update)
 function inferAgencyType(services: string[]): string {
