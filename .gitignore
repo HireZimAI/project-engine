@@ -19,4 +19,5 @@ yarn-debug.log*
 
 # OS
 .DS_Store
-Thumbs.dbtsconfig.tsbuildinfo
+Thumbs.db
+tsconfig.tsbuildinfo
