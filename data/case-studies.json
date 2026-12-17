@@ -325,8 +325,8 @@
     "id": "CS-09",
     "title": "Two-Way Field Service Software to CRM Sync",
     "industry": "Home Services & Trades",
-    "businessType": "White-label CRM platform built for carpet cleaning businesses",
-    "businessDescription": "A company that provides a white-labelled GoHighLevel platform to carpet cleaning businesses.",
+    "businessType": "White-label CRM platform built for home-service businesses",
+    "businessDescription": "A company that provides a white-labelled GoHighLevel platform to home-service businesses.",
     "bucket": "Fulfillment & Operations",
     "problem": "Jobs were booked, updated and completed in field service software, but the CRM never heard about it. As a result, review requests went out before jobs were done, re-booking sequences missed cancellations and pipeline stages went stale.",
     "solution": "An n8n integration layer sits between the field service platforms and the CRM. It turns job events into contact updates, tags and pipeline stage changes inside each client's sub-account, creating one source of truth across the stack.",
@@ -1241,7 +1241,7 @@
     "title": "Accountancy Deadline, Job and Review Control Dashboard",
     "industry": "Professional Services",
     "businessType": "Accountancy practice",
-    "businessDescription": "A UK accountancy practice preparing tax returns and statutory filings for hundreds of business and personal clients.",
+    "businessDescription": "An accountancy practice preparing tax returns and statutory filings for a large base of business and personal clients.",
     "bucket": "Fulfillment & Operations",
     "problem": "Deadlines, jobs and reviews were all tracked in spreadsheets. Each month staff read the sheet to work out which returns were due and hand-wrote emails asking clients for records, job progress depended on someone updating the sheet, and jobs waiting for partner review piled up with no alerts.",
     "solution": "A secure, compliance-first dashboard replaced the spreadsheets with three connected parts: automated deadline monitoring with personalised client outreach, live job management and progress reporting, and a review queue that enforces a one-week sign-off target. Outreach emails are created as editable drafts and sent through the practice's own Outlook, so staff work in one system. An earlier no-code prototype was rebuilt on an auditable stack so the product can later be offered to other practices.",
@@ -1415,9 +1415,9 @@
     "title": "Member Sales Leaderboard and Monthly Submission System",
     "industry": "Education & Coaching",
     "businessType": "Business coaching academy for home-service company owners",
-    "businessDescription": "Runs a membership coaching programme where member companies share results and compete for annual awards.",
+    "businessDescription": "Runs a membership coaching programme where member companies share results.",
     "bucket": "Intelligence & Reporting",
-    "problem": "The academy needed member companies to report their sales teams' revenue every month and show rankings to all members. Numbers also feed an annual award, so they had to be final, fair and on time, and chasing late submissions by hand was not workable.",
+    "problem": "The academy needed member companies to report their sales teams' revenue every month and show rankings to all members. Numbers also feed member rankings, so they had to be final, fair and on time, and chasing late submissions by hand was not workable.",
     "solution": "A password-protected results site gives each company a rep roster, a monthly submission form for team leaders, and side-by-side monthly and annual leaderboards. Email and text reminders go only to leaders who have not submitted yet, and corrections or roster changes go through short forms that an admin must approve before anything changes on the board.",
     "howItWorks": [
       "Load each member company's roster of reps and team leaders",
@@ -1431,7 +1431,7 @@
       "Railway"
     ],
     "phases": {
-      "diagnose": "Confirmed the submission rules, award requirements and who approves changes.",
+      "diagnose": "Confirmed the submission rules, ranking requirements and who approves changes.",
       "design": "Built a clickable preview with sample data in the academy's branding so members could see it before data collection began.",
       "deploy": "Load the real roster, connect the reminders through the CRM and switch off preview mode.",
       "execute": "Test reminders end to end and go live ahead of the first monthly submission window."
@@ -1612,15 +1612,15 @@
     "id": "CS-42",
     "title": "Automated Contact Sourcing Agent for a Niche Prospect List",
     "industry": "Marketing & Advertising Agency",
-    "businessType": "Sales and marketing firm that sells into high-school athletics programmes",
-    "businessDescription": "A firm that needed verified contact details for the head coach of a specific sport at every high school in a multi-state region.",
+    "businessType": "Sales and marketing firm that sells into a large network of education institutions",
+    "businessDescription": "A firm that needed verified contact details for the right decision-maker at every organisation in a large sector-wide list across a multi-state region.",
     "bucket": "Sales",
-    "problem": "There was no ready-made list of the right decision-makers. Finding each school's current head coach, with a working email and phone number, by hand across thousands of schools was not practical.",
-    "solution": "An automated pipeline builds a master list of schools, finds the current head coach (with the athletic director as a second contact), and collects a verified email and phone number where available. It produces a clean, source-cited dataset. It was proven on a one-state pilot against a 90% accuracy target, then scaled to the wider region without a rebuild.",
+    "problem": "There was no ready-made list of the right decision-makers. Finding the current decision-maker at each institution, with a working email and phone number, by hand across thousands of institutions was not practical.",
+    "solution": "An automated pipeline builds a master list of institutions, finds the current decision-maker (with a second contact as backup), and collects a verified email and phone number where available. It produces a clean, source-cited dataset. It was proven on a single-region pilot against a 90% accuracy target, then scaled to the wider region without a rebuild.",
     "howItWorks": [
-      "Build a master list of schools from public state athletic-association directories",
-      "Scrape each school's athletics pages and district staff directories for the head coach's name and phone",
-      "Work out email patterns from official education-department staff directories",
+      "Build a master list of organisations from public sector directories",
+      "Scrape each organisation's website and staff directories for the decision-maker's name and phone",
+      "Work out email patterns from official staff directories",
       "Verify emails for deliverability with an email-verification API",
       "Flag gaps and low-confidence rows for review, sort by confidence and export per-region spreadsheets"
     ],
@@ -1630,23 +1630,23 @@
       "Excel"
     ],
     "phases": {
-      "diagnose": "Chose a pilot state with a clean public directory to prove accuracy against.",
+      "diagnose": "Chose a pilot regional with a clean public directory to prove accuracy against.",
       "design": "Designed the sourcing, email-inference and verification steps and the output format.",
       "deploy": "Built and tested the pipeline end to end on small batches, then on the full pilot.",
       "execute": "Scaled to the remaining states, ran email verification and delivered the final lists."
     },
     "outcomes": [
-      "Pilot reached about 86% email coverage on named head coaches",
-      "Full run processed nearly 3,000 schools, finding about 1,500 coaches and about 820 email addresses",
-      "Same pipeline scaled from one pilot state to the full region without a rebuild"
+      "Pilot reached about 86% email coverage on named decision-makers",
+      "Full run processed nearly 3,000 institutions, finding about 1,500 decision-makers and about 820 email addresses",
+      "Same pipeline scaled from one pilot region to the full region without a rebuild"
     ],
     "durationWeeks": 2,
     "complexity": "Medium",
     "lessons": [
-      "A single official staff directory can reveal email domains and patterns for dozens of districts at once",
+      "A single official staff directory can reveal email domains and patterns for dozens of regionals at once",
       "Inferred emails must go through a deliverability check before any outreach; budget for verification-tool credits",
       "Add safeguards so blank or incomplete records cannot stall a long run, and make runs resumable",
-      "Private schools often hide contact details behind profile pages and need extra handling"
+      "Private institutions often hide contact details behind profile pages and need extra handling"
     ]
   },
   {
@@ -2398,7 +2398,7 @@
     "id": "CS-61",
     "title": "Automated Video Ad Factory for Equipment Showcases",
     "industry": "Marketing & Advertising Agency",
-    "businessType": "Advertising agency serving land-clearing and forestry-mulching contractors",
+    "businessType": "Advertising agency serving heavy-equipment service contractors",
     "businessDescription": "An agency that runs paid social and display ads for heavy-equipment service contractors.",
     "bucket": "Marketing",
     "problem": "Producing branded equipment showcase videos for ad campaigns was slow and manual, which limited how many ads could be made and tested.",

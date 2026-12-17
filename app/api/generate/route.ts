@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateProjects, GenerationError } from '@/lib/claude';
 import { INDUSTRIES } from '@/lib/industries';
+import { hasAccess } from '@/lib/access';
 import { BusinessInput } from '@/lib/types';
 
 export const maxDuration = 300;
@@ -27,8 +28,7 @@ const str = (v: unknown, max = 2000) => (typeof v === 'string' ? v.trim().slice(
 
 export async function POST(request: NextRequest) {
   // Optional class access code. When ACCESS_CODE is set, callers must send it.
-  const accessCode = process.env.ACCESS_CODE;
-  if (accessCode && request.headers.get('x-access-code')?.trim() !== accessCode) {
+  if (!hasAccess(request)) {
     return NextResponse.json({ error: 'Invalid access code.' }, { status: 401 });
   }
 

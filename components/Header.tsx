@@ -19,11 +19,17 @@ export default function Header() {
             </div>
           </Link>
           <nav className="flex items-center gap-4">
+            <Link href="/" className="text-sm font-medium text-gray-600 hover:text-brand-purple transition-colors">
+              Generator
+            </Link>
+            <Link href="/case-studies" className="text-sm font-medium text-gray-600 hover:text-brand-purple transition-colors">
+              Case Studies
+            </Link>
             <a 
               href="https://hirezim.ai" 
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-gray-600 hover:text-brand-purple transition-colors"
+              className="hidden sm:inline text-sm font-medium text-gray-600 hover:text-brand-purple transition-colors"
             >
               HireZim AI Website
             </a>
