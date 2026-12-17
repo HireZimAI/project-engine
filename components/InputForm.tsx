@@ -181,7 +181,7 @@ export default function InputForm() {
         disabled={loading}
         className="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary-dark transition-colors disabled:bg-gray-400"
       >
-        {loading ? 'Building the roadmap (about a minute)...' : 'Generate AI Use Cases'}
+        {loading ? 'Building your use cases (1-2 minutes)...' : 'Generate AI Use Cases'}
       </button>
     </form>
   );

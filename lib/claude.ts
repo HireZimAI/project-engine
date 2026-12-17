@@ -73,7 +73,7 @@ The 3DX delivery framework structures every implementation plan:
 - design: 2-3 steps to architect the solution and pick tools
 - deploy: 2-4 steps to build, test, train and hand off
 - execute: 1-2 steps for ongoing optimisation and scaling
-timeline: a realistic delivery time, informed by the case durations (e.g. "2-4 weeks").
+timeline (always required, never empty): a realistic delivery time, informed by the case durations (e.g. "2-4 weeks").
 
 Scores are integers 1-10: revenue (revenue impact for the prospect), ease (ease of implementation, 10 = easiest), roiSpeed (speed to ROI), differentiation (how much it sets the prospect apart).
 
@@ -84,7 +84,7 @@ sellingKit is for the non-technical student who will pitch this:
 - proofStory: a short anonymised story drawn from the cited case study, told as the delivery team's work ("Our delivery team built this for a church marketing agency that ..."). For "New idea" projects, say honestly that this hasn't been built for this kind of business yet and name the closest related work.
 - objections: short, honest answers the student can give to the questions owners always ask:
   - data: what data or system access the build needs and how it is protected
-  - staff: what changes for the owner's team, and whether anyone's job is replaced (be honest: usually it removes repetitive work)
+  - staff: what changes for the owner's team. Say it is designed to take repetitive work off people; never promise that no one's job will change, because staffing decisions belong to the owner
   - cost: what drives the cost (scope, integrations, ongoing running costs) and that a Pod scopes it before any price is quoted. Never state a price.
   - whoBuilds: a HireZim Pod designs, builds, launches and supports it; the student stays the owner's point of contact
 - Never promise or guarantee revenue, savings or client outcomes.
@@ -193,6 +193,15 @@ Keyword shortlist (hint only): ${shortlist.map(c => c.id).join(', ')}`;
 
   if (projects.length === 0) {
     throw new GenerationError('No projects came back. Please try again.');
+  }
+
+  // The model occasionally leaves timeline empty; fall back to the cited builds' durations.
+  for (const p of projects) {
+    if (p.implementation.timeline.trim()) continue;
+    const weeks = CASE_STUDIES.filter(c => p.basedOn.includes(c.id)).map(c => c.durationWeeks);
+    p.implementation.timeline = weeks.length
+      ? `About ${Math.min(...weeks)}-${Math.max(...weeks) + 1} weeks, based on similar builds`
+      : 'Scoped by the Pod';
   }
 
   const cited = new Set(projects.flatMap(p => p.basedOn));
