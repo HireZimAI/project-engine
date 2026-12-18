@@ -61,7 +61,7 @@ You are given:
 3. An ideas list: services HireZim offers or is developing, tagged "IDEA-01" etc. These are NOT delivered case studies.
 4. A keyword shortlist of case ids. Treat it as a starting hint only; search the whole library for the best matches by meaning, including builds from other industries whose pattern transfers.
 
-Produce 6 AI project recommendations for the prospect, covering all five business buckets: Sales, Marketing, Fulfillment & Operations, Customer Experience & Retention, Intelligence & Reporting (one bucket may get two).
+Produce exactly 6 AI project recommendations (the projects array must contain 6 items) for the prospect, covering all five business buckets: Sales, Marketing, Fulfillment & Operations, Customer Experience & Retention, Intelligence & Reporting (one bucket may get two).
 
 Grounding rules:
 - Prefer projects that adapt a case study to this prospect. List the case ids you drew on in "basedOn".
@@ -207,8 +207,10 @@ Keyword shortlist (hint only): ${shortlist.map(c => c.id).join(', ')}`;
     })
     .map((p, i) => ({ ...p, id: `project-${i + 1}`, priority: i + 1 }));
 
-  if (projects.length === 0) {
-    throw new GenerationError('No projects came back. Please try again.');
+  // The schema can't enforce a count, so reject a short set rather than show it.
+  if (projects.length < 4) {
+    console.error(`Model returned only ${projects.length} project(s)`);
+    throw new GenerationError('The AI returned an incomplete set of projects. Please try again.');
   }
 
   // The model occasionally leaves timeline empty; fall back to the cited builds' durations.
