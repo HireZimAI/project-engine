@@ -1,5 +1,6 @@
 import InputForm from '@/components/InputForm';
 import Header from '@/components/Header';
+import { PROJECTS_HEADLINE } from '@/lib/brand';
 
 export default function Home() {
   return (
@@ -17,7 +18,7 @@ export default function Home() {
             <span className="block text-gray-600 mt-2">for Any Business</span>
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Describe a prospect&apos;s business and get AI use cases built on 60+ real projects
+            Describe a prospect&apos;s business and get AI use cases built on {PROJECTS_HEADLINE} real projects
             we&apos;ve delivered, each with a 3DX plan and a selling kit for your discovery call.
           </p>
         </div>

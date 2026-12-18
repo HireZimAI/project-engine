@@ -67,7 +67,7 @@ export default function ResultsPage() {
             <p className="text-sm font-medium text-brand-purple">{industry}</p>
             <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">AI use cases for: {input.businessType}</h1>
             <p className="text-gray-600 mt-1">
-              {projects.length} projects across the business, drawn from {cases.length} of our past builds
+              {projects.length} projects across the business, drawn from our past builds
             </p>
           </div>
           <Link

@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Header from '@/components/Header';
 import { bucketColors } from '@/components/ProjectCard';
 import { Bucket, BUCKETS, CaseStudy } from '@/lib/types';
+import { PROJECTS_HEADLINE } from '@/lib/brand';
+import type { Idea } from '@/lib/ideas';
 
 const PHASES = [
   { key: 'diagnose', label: 'Diagnose', icon: '🔍' },
@@ -17,6 +19,7 @@ type Status = 'loading' | 'ready' | 'locked' | 'error';
 export default function CaseStudiesPage() {
   const [status, setStatus] = useState<Status>('loading');
   const [cases, setCases] = useState<CaseStudy[]>([]);
+  const [ideas, setIdeas] = useState<Idea[]>([]);
   const [code, setCode] = useState('');
   const [codeError, setCodeError] = useState('');
   const [query, setQuery] = useState('');
@@ -34,6 +37,7 @@ export default function CaseStudiesPage() {
       if (!res.ok) throw new Error();
       const data = await res.json();
       setCases(data.cases);
+      setIdeas(data.ideas ?? []);
       setStatus('ready');
       return true;
     } catch {
@@ -55,11 +59,14 @@ export default function CaseStudiesPage() {
     else setCodeError('That code did not work. Check your course portal.');
   };
 
-  const industries = useMemo(() => {
-    const counts = new Map<string, number>();
-    cases.forEach(c => counts.set(c.industry, (counts.get(c.industry) ?? 0) + 1));
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  }, [cases]);
+  // Verticals we have case studies for, alphabetical. Counts are deliberately
+  // not shown: the headline figure covers more work than the library holds.
+  const industries = useMemo(
+    () => [...new Set(cases.map(c => c.industry))].filter(i => i !== 'Other').sort(),
+    [cases],
+  );
+  const hasOther = useMemo(() => cases.some(c => c.industry === 'Other'), [cases]);
+  const filtering = query.trim() !== '' || industry !== 'All' || bucket !== 'All';
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -77,11 +84,11 @@ export default function CaseStudiesPage() {
       <main className="max-w-6xl mx-auto px-4 py-8 sm:px-6 lg:py-12">
         <div className="mb-8">
           <p className="text-sm font-medium text-brand-purple">Proof library</p>
-          <h1 className="text-3xl font-bold text-gray-900">Case studies: real builds by HireZim Pods</h1>
+          <h1 className="text-3xl font-bold text-gray-900">{PROJECTS_HEADLINE} AI projects delivered by HireZim Pods</h1>
           <p className="text-gray-600 mt-2 max-w-3xl">
-            Real projects HireZim Pods have built for client businesses using the 3DX model. Client details are removed, so
-            you can share these stories freely. Find one close to your prospect&apos;s business and use it as your proof
-            on the call. Only quote the results listed on a case study.
+            Below is a selection of those projects, written up as case studies. Client details are removed, so you can
+            share these stories freely. Find one close to your prospect&apos;s business and use it as your proof on the
+            call. Only quote the results listed on a case study.
           </p>
         </div>
 
@@ -116,11 +123,25 @@ export default function CaseStudiesPage() {
 
         {status === 'ready' && (
           <>
-            <div className="mb-6 grid gap-3 sm:grid-cols-3">
-              <Stat value={cases.length} label="delivered projects" />
-              <Stat value={industries.length} label="industries" />
-              <Stat value={`${medianWeeks(cases)} weeks`} label="typical build time (median)" />
-            </div>
+            <section className="mb-8 bg-white rounded-xl border border-gray-200 p-5">
+              <h2 className="font-semibold text-gray-900">Industries we have built for</h2>
+              <p className="text-sm text-gray-500 mb-3">Tap one to see its case studies.</p>
+              <div className="flex flex-wrap gap-2">
+                {industries.map(name => (
+                  <button
+                    key={name}
+                    onClick={() => setIndustry(industry === name ? 'All' : name)}
+                    className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${
+                      industry === name
+                        ? 'bg-primary-600 border-primary-600 text-white'
+                        : 'bg-purple-50 border-purple-100 text-gray-800 hover:border-primary-400'
+                    }`}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </section>
 
             <div className="mb-4 flex flex-col sm:flex-row gap-3">
               <input
@@ -135,10 +156,11 @@ export default function CaseStudiesPage() {
                 onChange={e => setIndustry(e.target.value)}
                 className="p-3 border border-gray-300 rounded-lg bg-white sm:w-72"
               >
-                <option value="All">All industries ({cases.length})</option>
-                {industries.map(([name, count]) => (
-                  <option key={name} value={name}>{name} ({count})</option>
+                <option value="All">All industries</option>
+                {industries.map(name => (
+                  <option key={name} value={name}>{name}</option>
                 ))}
+                {hasOther && <option value="Other">Other</option>}
               </select>
             </div>
 
@@ -158,9 +180,11 @@ export default function CaseStudiesPage() {
               ))}
             </div>
 
-            <p className="mb-4 text-sm text-gray-500">
-              Showing {filtered.length} of {cases.length}
-            </p>
+            {filtering && filtered.length > 0 && (
+              <p className="mb-4 text-sm text-gray-500">
+                {filtered.length} matching {filtered.length === 1 ? 'case study' : 'case studies'}
+              </p>
+            )}
 
             <div className="grid gap-4 md:grid-cols-2 items-start">
               {filtered.map(c => (
@@ -173,6 +197,8 @@ export default function CaseStudiesPage() {
                 No case studies match. Try a broader search: most builds transfer across industries.
               </p>
             )}
+
+            {ideas.length > 0 && <IdeasSection ideas={ideas} />}
           </>
         )}
       </main>
@@ -180,17 +206,30 @@ export default function CaseStudiesPage() {
   );
 }
 
-function medianWeeks(cases: CaseStudy[]): number {
-  const w = cases.map(c => c.durationWeeks).sort((a, b) => a - b);
-  return w.length ? w[Math.floor(w.length / 2)] : 0;
-}
-
-function Stat({ value, label }: { value: number | string; label: string }) {
+function IdeasSection({ ideas }: { ideas: Idea[] }) {
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4">
-      <div className="text-2xl font-bold text-primary-600">{value}</div>
-      <div className="text-sm text-gray-600">{label}</div>
-    </div>
+    <section className="mt-14">
+      <p className="text-sm font-medium text-brand-purple">More to offer</p>
+      <h2 className="text-2xl font-bold text-gray-900">Other ideas the Pods can build</h2>
+      <p className="text-gray-600 mt-2 mb-5 max-w-3xl">
+        Services we are offering or developing that go beyond the case studies above. Use them to open a conversation.
+        They are ideas, not finished case studies, so don&apos;t promise results: the Pod scopes each one in the Diagnose
+        phase.
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ideas.map(i => (
+          <article key={i.title} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+            <span className="text-xs font-medium uppercase tracking-wide text-gray-500">{i.category}</span>
+            <h3 className="font-semibold text-gray-900 mt-1">{i.title}</h3>
+            <p className="text-sm text-gray-700 mt-2">{i.whatItIs}</p>
+            <p className="text-sm text-gray-500 mt-3">
+              <span className="font-medium text-gray-700">Good for: </span>
+              {i.goodFor}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
