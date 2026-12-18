@@ -29,7 +29,7 @@ function generateTextExport(projects: Project[], input: BusinessInput): string {
 
   projects.forEach((p, i) => {
     text += `## ${i + 1}. ${p.name}\n`;
-    text += `${p.bucket} | ${p.evidence} | Score ${p.scores.total.toFixed(1)}/10 | ${p.implementation.timeline}\n`;
+    text += `${p.bucket} | ${p.evidence}${p.fromIdea ? " (from our ideas list)" : ""} | Score ${p.scores.total.toFixed(1)}/10 | ${p.implementation.timeline}\n`;
     text += `${p.description}\n`;
     text += `Problem: ${p.problem}\n`;
     text += `Why it fits: ${p.whyItFits}\n`;
@@ -407,7 +407,7 @@ function generatePDFHTML(projects: Project[], input: BusinessInput): string {
       </div>
       <div class="project-meta">
         <span>Bucket: ${esc(project.bucket)}</span>
-        <span>Evidence: ${project.evidence}</span>
+        <span>Evidence: ${esc(project.evidence)}${project.fromIdea ? " (from our ideas list)" : ""}</span>
         <span>Timeline: ${esc(project.implementation.timeline)}</span>
         <span class="project-score">Score: ${project.scores.total.toFixed(1)}/10</span>
       </div>

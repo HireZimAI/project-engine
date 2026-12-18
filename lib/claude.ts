@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { CASE_STUDIES, matchCases } from '@/lib/caseLibrary';
+import { IDEAS, Idea } from '@/lib/ideas';
 import { BusinessInput, CaseStudy, GenerateResponse, Project } from '@/lib/types';
 
 const client = new Anthropic({
@@ -18,6 +19,7 @@ const ProjectSchema = z.object({
   whyItFits: z.string(),
   evidence: z.enum(['Proven', 'Adapted', 'New idea']),
   basedOn: z.array(z.string()),
+  ideaId: z.string(),
   scores: z.object({
     revenue: z.number(),
     ease: z.number(),
@@ -56,7 +58,8 @@ const SYSTEM_PROMPT = `You are an AI implementation strategist at HireZim AI. Yo
 You are given:
 1. A description of the prospect business.
 2. The case library below: anonymised case studies, each tagged with an id like "CS-07". These are real projects HireZim AI has delivered. They are your evidence base.
-3. A keyword shortlist of case ids. Treat it as a starting hint only; search the whole library for the best matches by meaning, including builds from other industries whose pattern transfers.
+3. An ideas list: services HireZim offers or is developing, tagged "IDEA-01" etc. These are NOT delivered case studies.
+4. A keyword shortlist of case ids. Treat it as a starting hint only; search the whole library for the best matches by meaning, including builds from other industries whose pattern transfers.
 
 Produce 6 AI project recommendations for the prospect, covering all five business buckets: Sales, Marketing, Fulfillment & Operations, Customer Experience & Retention, Intelligence & Reporting (one bucket may get two).
 
@@ -64,6 +67,7 @@ Grounding rules:
 - Prefer projects that adapt a case study to this prospect. List the case ids you drew on in "basedOn".
 - evidence = "Proven" when the case study solved essentially the same problem for a similar kind of business; "Adapted" when the pattern carries over but the industry or use differs; "New idea" when no case study supports it (basedOn must then be empty). Be honest; do not inflate.
 - Only cite case ids that exist in the case library.
+- Ideas list: when one of these services is a genuinely strong fit for the prospect, you may base a project on it and put its id in "ideaId"; otherwise set "ideaId" to "". Use at most 2 ideas per set of 6, and only where they fit better than an alternative from the case library. Tailor the idea to the prospect; don't copy its description. An idea is not evidence: evidence stays "New idea" unless a case study also supports the pattern (then cite it and use "Adapted"). Its proofStory must not claim it has been delivered; point to the closest related case study instead, or say it is a service the Pod offers and scopes in Diagnose.
 - Never invent results. roiEstimate should be reasoned from the prospect's situation and the case outcomes, phrased as an estimate (e.g. "Likely saves 5-10 hours a week of manual follow-up"), never as a guarantee or a past result.
 - Only recommend tools that really exist. Favour the tools that appear in the case studies.
 - Never mention client names. The case studies are anonymised; keep them that way.
@@ -105,6 +109,10 @@ function describeBusiness(input: BusinessInput): string {
   return lines.join('\n');
 }
 
+function describeIdea(i: Idea): string {
+  return `[${i.id}] ${i.title} (${i.category}): ${i.whatItIs} Good for: ${i.goodFor}`;
+}
+
 function describeCase(c: CaseStudy): string {
   return [
     `[${c.id}] ${c.title}`,
@@ -124,7 +132,10 @@ function describeCase(c: CaseStudy): string {
 const SYSTEM_WITH_LIBRARY = `${SYSTEM_PROMPT}
 
 CASE LIBRARY
-${CASE_STUDIES.map(describeCase).join('\n\n')}`;
+${CASE_STUDIES.map(describeCase).join('\n\n')}
+
+IDEAS LIST (services offered or in development, not delivered case studies)
+${IDEAS.map(describeIdea).join('\n')}`;
 
 export class GenerationError extends Error {}
 
@@ -173,7 +184,11 @@ Keyword shortlist (hint only): ${shortlist.map(c => c.id).join(', ')}`;
   const projects: Project[] = response.parsed_output.projects
     .map(p => {
       const basedOn = p.basedOn.filter(id => caseIds.has(id));
-      const evidence = basedOn.length === 0 ? 'New idea' : p.evidence;
+      const { ideaId, ...rest } = p;
+      const fromIdea = IDEAS.find(i => i.id === ideaId)?.title;
+      // An ideas-list service is never "Proven": at best a case study backs the pattern.
+      const evidence =
+        basedOn.length === 0 ? 'New idea' : fromIdea && p.evidence === 'Proven' ? 'Adapted' : p.evidence;
       const s = {
         revenue: clamp(p.scores.revenue),
         ease: clamp(p.scores.ease),
@@ -181,8 +196,9 @@ Keyword shortlist (hint only): ${shortlist.map(c => c.id).join(', ')}`;
         differentiation: clamp(p.scores.differentiation),
       };
       return {
-        ...p,
+        ...rest,
         basedOn,
+        fromIdea,
         evidence,
         scores: { ...s, total: (s.revenue + s.ease + s.roiSpeed + s.differentiation) / 4 },
         id: '',

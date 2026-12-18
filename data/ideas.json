@@ -1,71 +1,83 @@
 [
   {
+    "id": "IDEA-01",
     "title": "Grok setup with ready-made business assistants",
     "category": "AI setup & training",
     "whatItIs": "Set the business up on Grok and give them assistant templates already trained on proven marketing know-how, so the team gets useful answers from day one instead of a blank chat box.",
     "goodFor": "Owners who know they should be using AI but haven't got past the sign-up page."
   },
   {
+    "id": "IDEA-02",
     "title": "AI agents for the whole team",
     "category": "AI agents",
     "whatItIs": "A shared AI agent the whole team uses from one dashboard. It connects to the business's tools, runs routine jobs on a schedule, and has spending limits so costs can't run away.",
     "goodFor": "Teams of 3 to 30 where one or two people use AI and everyone else doesn't."
   },
   {
+    "id": "IDEA-03",
     "title": "Inbox organising agent",
     "category": "AI agents",
     "whatItIs": "An agent that sorts, labels and prioritises incoming email, then drafts replies for a person to check and send. It is the simplest first agent to sell because the pain is obvious.",
     "goodFor": "Anyone getting hundreds of emails a day: consultants, agencies, office managers."
   },
   {
+    "id": "IDEA-04",
     "title": "Business \"second brain\"",
     "category": "Knowledge & data",
     "whatItIs": "One central store of the business's documents, past work and know-how that stays in sync. Any AI assistant (Claude, ChatGPT, Grok) can plug into it, so the business isn't locked into one tool.",
     "goodFor": "Businesses whose knowledge lives in one person's head or scattered across drives."
   },
   {
+    "id": "IDEA-05",
     "title": "Ask-your-documents assistant on Microsoft 365",
     "category": "Knowledge & data",
     "whatItIs": "A private assistant that answers staff questions from the company's own SharePoint and Office files, inside the Microsoft tools they already use.",
     "goodFor": "Firms already on Microsoft 365 with lots of policies, contracts or procedures."
   },
   {
+    "id": "IDEA-06",
     "title": "Proposal and tender response generator",
     "category": "Sales & growth",
     "whatItIs": "Turns a tender or request for proposal into a first-draft response, using the business's past winning proposals, pricing rules and boilerplate.",
     "goodFor": "Consultants, contractors and agencies that bid for work."
   },
   {
+    "id": "IDEA-07",
     "title": "Done-with-you AI marketing programme",
     "category": "AI setup & training",
     "whatItIs": "A 90 to 120 day programme where the Pod sets up AI-powered ads and content for the business and trains their team to run it, then hands over templates they keep using.",
     "goodFor": "Local businesses that want results now and the skills to keep going without an agency."
   },
   {
+    "id": "IDEA-08",
     "title": "Talk to your software through AI",
     "category": "AI agents",
     "whatItIs": "Connects a business's own app or system to Claude or ChatGPT, so staff can look things up and make changes by typing a plain request instead of clicking through screens.",
     "goodFor": "Businesses with their own software, or heavy users of one system such as accounting or a CRM."
   },
   {
+    "id": "IDEA-09",
     "title": "AI cost check-up",
     "category": "Cost & safety",
     "whatItIs": "Reviews what a business spends on AI tools and usage, then moves each job to the cheapest model that does it well and stops waste such as jobs running more often than needed.",
     "goodFor": "Businesses already paying for AI whose bills keep climbing."
   },
   {
+    "id": "IDEA-10",
     "title": "Game-style AI training for staff",
     "category": "AI setup & training",
     "whatItIs": "Short, game-style training that walks staff through the business's new AI tools, so adoption spreads beyond the one or two keen users.",
     "goodFor": "Any client who has paid for AI tools that the team isn't using."
   },
   {
+    "id": "IDEA-11",
     "title": "Safe AI use policy and setup",
     "category": "Cost & safety",
     "whatItIs": "A plain-English AI use policy, a check-before-you-send review step, and secure handling of passwords and API keys, so the business can use AI without leaking data.",
     "goodFor": "Businesses handling client data: insurance, finance, healthcare, legal."
   },
   {
+    "id": "IDEA-12",
     "title": "Connect job-management software to everything else",
     "category": "Operations",
     "whatItIs": "Keeps a field-service or job-management system in sync with the CRM, reporting and messaging tools, so nobody re-types job details.",

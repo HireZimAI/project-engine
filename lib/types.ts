@@ -66,6 +66,7 @@ export interface Project {
   whyItFits: string;
   evidence: Evidence;
   basedOn: string[]; // case study ids
+  fromIdea?: string; // title of the ideas-list service this project uses, if any
   scores: ProjectScores;
   implementation: {
     overview: string;

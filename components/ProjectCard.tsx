@@ -79,6 +79,14 @@ export function ProjectCard({ project, cases, isExpanded, onToggle }: ProjectCar
             <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${evidence.className}`} title={evidence.hint}>
               {evidence.label}
             </span>
+            {project.fromIdea && (
+              <span
+                className="px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200"
+                title={`From the HireZim ideas list: ${project.fromIdea}. A service the Pods offer, not yet a written case study.`}
+              >
+                From our ideas list
+              </span>
+            )}
             <span className="text-xs text-gray-500">{project.implementation.timeline}</span>
           </div>
           <h3 className="text-lg font-semibold text-gray-900">{project.name}</h3>
